@@ -22,6 +22,7 @@ import xgboost as xgb
 import lightgbm as lgb
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import ElasticNet
+from sklearn.linear_model import LogisticRegression
 
 # Optuna
 import optuna
