@@ -1,0 +1,33 @@
+{
+    "model_name": "ElasticNet",
+    "timestamp": "20260320_053357",
+    "training_date": "2026-03-20T05:33:57.355655",
+    "random_state": 42,
+    "n_splits_cv": 5,
+    "cv_mae": 0.6174470347008165,
+    "n_features": 15,
+    "n_samples_train": 4432,
+    "feature_names": [
+        "dose_semanal",
+        "inr_min",
+        "inr_max",
+        "inr_medio_alvo",
+        "days_since_last_record",
+        "month",
+        "inr_lag_1",
+        "inr_lag_2",
+        "inr_lag_3",
+        "inr_lag_4",
+        "dose_semanal_lag_1",
+        "dose_semanal_lag_2",
+        "inr_roll_window_2",
+        "inr_roll_window_4",
+        "dose_semanal_roll_window_2"
+    ],
+    "is_pipeline": true,
+    "n_features_selected": 9,
+    "sparsity_ratio": 0.6,
+    "training_time_minutes": 0.1479325294494629,
+    "n_trials": 80,
+    "n_completed_trials": 39
+}

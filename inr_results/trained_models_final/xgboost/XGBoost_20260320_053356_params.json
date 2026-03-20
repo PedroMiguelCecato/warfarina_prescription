@@ -1,0 +1,19 @@
+{
+    "_is_pipeline": false,
+    "n_estimators": 1200,
+    "max_depth": 8,
+    "learning_rate": 0.03203841585589309,
+    "min_child_weight": 7,
+    "subsample": 0.8086608452346389,
+    "colsample_bytree": 0.7100013880392786,
+    "colsample_bylevel": 0.7379536677476515,
+    "gamma": 3.782001090408795,
+    "reg_alpha": 0.003666952812341611,
+    "reg_lambda": 3.7171362215550936e-05,
+    "max_delta_step": 3,
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "random_state": 42,
+    "tree_method": "hist",
+    "n_jobs": -1
+}

@@ -1,0 +1,10 @@
+{
+    "_is_pipeline": true,
+    "_pipeline_steps": [
+        "scaler",
+        "model"
+    ],
+    "alpha": 1.0253341869872685e-05,
+    "l1_ratio": 0.7497493020566715,
+    "selection": "cyclic"
+}
