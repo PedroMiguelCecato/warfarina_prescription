@@ -1,0 +1,34 @@
+======================================================================
+        MODELO SALVO: LightGBM
+        ======================================================================
+
+        Data de Salvamento: 2026-03-26 21:40:06
+        Versão: 20260326_214006
+        Tipo: Modelo
+
+        ARQUIVOS:
+        - Modelo:      LightGBM_20260326_214006_model.pkl
+        - Parâmetros:  LightGBM_20260326_214006_params.json
+        - Metadata:    LightGBM_20260326_214006_metadata.json
+        - Diagnósticos: LightGBM_20260326_214006_diagnostics.json
+
+        INFORMAÇÕES DO MODELO:
+        - MAE (CV):           1.2054457952771378
+        - Features:           17
+        - Amostras de Treino: 4189
+
+
+        COMO CARREGAR E USAR:
+```python
+        import joblib
+
+        model = joblib.load("dose_prescrita_results\trained_models_original_final\lightgbm\LightGBM_20260326_214006_model.pkl")
+        predictions = model.predict(X_test)
+
+        # Ou com metadata completo:
+        model, metadata = ModelTrainer.load_model_complete(
+            base_name="LightGBM_20260326_214006",
+            model_dir="dose_prescrita_results/trained_models_original_final/lightgbm"
+        )
+```
+        ======================================================================

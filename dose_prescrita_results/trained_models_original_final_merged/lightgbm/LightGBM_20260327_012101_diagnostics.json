@@ -1,0 +1,27 @@
+{
+    "mae_train": 0.7541015784504558,
+    "mae_test": 0.9821385096301052,
+    "rmse_train": 1.3227036649931962,
+    "rmse_test": 1.816070753831038,
+    "mape_train": 2.280995440754787,
+    "mape_test": 3.86221487725096,
+    "r2_train": 0.9945801361674306,
+    "r2_test": 0.9870732985434101,
+    "mae_gap_percent": 30.239550969807627,
+    "rmse_gap_percent": 37.2998958039766,
+    "suspicious_features": [
+        {
+            "feature": "dose_semanal",
+            "correlation": 0.9884399923853929
+        },
+        {
+            "feature": "dose_semanal_lag_1",
+            "correlation": 0.9578598586468045
+        },
+        {
+            "feature": "dose_semanal_roll_window_2",
+            "correlation": 0.9544030248993435
+        }
+    ],
+    "ks_test_pvalue": 0.04337465536864511
+}

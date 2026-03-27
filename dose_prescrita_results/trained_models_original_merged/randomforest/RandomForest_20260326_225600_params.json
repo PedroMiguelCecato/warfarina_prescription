@@ -1,0 +1,16 @@
+{
+    "_is_pipeline": false,
+    "n_estimators": 750,
+    "max_depth": 15,
+    "max_features": 0.7,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_samples": null,
+    "criterion": "friedman_mse",
+    "min_impurity_decrease": 0.0005254397850294054,
+    "ccp_alpha": 0.0010180268842223113,
+    "random_state": 42,
+    "n_jobs": -1,
+    "bootstrap": true,
+    "oob_score": true
+}
