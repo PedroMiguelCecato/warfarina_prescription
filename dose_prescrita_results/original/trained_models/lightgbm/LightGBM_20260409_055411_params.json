@@ -1,0 +1,20 @@
+{
+    "_is_pipeline": false,
+    "max_depth": 8,
+    "num_leaves": 33,
+    "n_estimators": 900,
+    "learning_rate": 0.010263343188094218,
+    "min_child_samples": 7,
+    "subsample": 0.6105705359283629,
+    "colsample_bytree": 0.9888738864177772,
+    "reg_alpha": 0.000336821109452143,
+    "reg_lambda": 1.2795161202712668,
+    "min_split_gain": 0.43853723325226296,
+    "objective": "regression",
+    "metric": "mae",
+    "verbosity": -1,
+    "random_state": 42,
+    "n_jobs": -1,
+    "force_col_wise": true,
+    "boosting_type": "gbdt"
+}

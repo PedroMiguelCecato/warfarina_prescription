@@ -1,0 +1,23 @@
+{
+    "model_name": "XGBoost",
+    "timestamp": "20260409_055411",
+    "training_date": "2026-04-09T05:54:11.101950",
+    "random_state": 42,
+    "n_splits_cv": 5,
+    "cv_mae": 1.3410797213912085,
+    "n_features": 7,
+    "n_samples_train": 5471,
+    "feature_names": [
+        "dose_semanal",
+        "inr",
+        "inr_min",
+        "inr_max",
+        "inr_medio_alvo",
+        "inr_medio_erro",
+        "days_since_last_record"
+    ],
+    "is_pipeline": false,
+    "training_time_minutes": 3.617231786251068,
+    "n_trials": 150,
+    "n_completed_trials": 72
+}

@@ -1,0 +1,23 @@
+{
+    "model_name": "RandomForest",
+    "timestamp": "20260409_055411",
+    "training_date": "2026-04-09T05:54:11.231571",
+    "random_state": 42,
+    "n_splits_cv": 5,
+    "cv_mae": 1.5940442033605995,
+    "n_features": 7,
+    "n_samples_train": 5471,
+    "feature_names": [
+        "dose_semanal",
+        "inr",
+        "inr_min",
+        "inr_max",
+        "inr_medio_alvo",
+        "inr_medio_erro",
+        "days_since_last_record"
+    ],
+    "is_pipeline": false,
+    "training_time_minutes": 12.856227099895477,
+    "n_trials": 150,
+    "n_completed_trials": 112
+}

@@ -1,0 +1,19 @@
+{
+    "mae_train": 1.2515048130257627,
+    "mae_test": 1.3540591886943023,
+    "rmse_train": 2.421216214568425,
+    "rmse_test": 2.668855136386842,
+    "mape_train": 4.050652720917804,
+    "mape_test": 4.011902608157366,
+    "r2_train": 0.9808625684220944,
+    "r2_test": 0.9786831321044455,
+    "mae_gap_percent": 8.19448511912583,
+    "rmse_gap_percent": 10.227873096519712,
+    "suspicious_features": [
+        {
+            "feature": "dose_semanal",
+            "correlation": 0.9829435537038815
+        }
+    ],
+    "ks_test_pvalue": 2.0575190875890247e-12
+}
