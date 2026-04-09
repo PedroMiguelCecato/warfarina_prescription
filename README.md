@@ -1,4 +1,4 @@
-# 🩸 Predição de INR para Dosagem de Varfarina com Machine Learning
+# 🩸 Predição e Recomendação de Dosagem de Varfarina com Machine Learning
 
 <div align="center">
 
@@ -7,8 +7,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow.svg)]()
 
-Desenvolvido por **Pedro Cecato**<br>
-Fornecimento de dados brutos e informações médicas por **Ivson**<br>
+Desenvolvido por **Pedro Cecato, Ivson Braga e Matheus Nunes**<br>
 Coordenado pelo professor **Zildomar**<br>
 **[LabTEVE](http://www.de.ufpb.br/~labteve/) - Universidade Federal da Paraíba (UFPB)**
 
