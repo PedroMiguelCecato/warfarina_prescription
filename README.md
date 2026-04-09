@@ -1,15 +1,18 @@
-# 🩸 Predição e Recomendação de Dosagem de Varfarina com Machine Learning
+# 🩸 Predição e Prescrição de Dosagem de Warfarina com Machine Learning
 
 <div align="center">
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-orange.svg)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-2.0+-red.svg)](https://xgboost.readthedocs.io/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-4.0+-brightgreen.svg)](https://lightgbm.readthedocs.io/)
+[![Optuna](https://img.shields.io/badge/Optuna-3.0+-purple.svg)](https://optuna.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow.svg)]()
 
-Desenvolvido por **Pedro Cecato, Ivson Braga e Matheus Nunes**<br>
-Coordenado pelo professor **Zildomar**<br>
-**[LabTEVE](http://www.de.ufpb.br/~labteve/) - Universidade Federal da Paraíba (UFPB)**
+Desenvolvido por **[Equipe]**  
+Coordenado pelo professor **[Coordenador]**  
+**[Laboratório] — [Universidade]**
 
 </div>
 
@@ -38,246 +41,229 @@ Coordenado pelo professor **Zildomar**<br>
 
 ## 🎯 Sobre o Projeto
 
-O **Sistema de Predição de INR** é uma plataforma baseada em Machine Learning desenvolvida para auxiliar profissionais de saúde na **dosagem personalizada de varfarina** em pacientes anticoagulados.
+O **Sistema de Predição e Prescrição de Dosagem de Warfarina** é uma plataforma baseada em Machine Learning desenvolvida para auxiliar profissionais de saúde na **recomendação personalizada da dose semanal de warfarina** em pacientes anticoagulados.
+
+O projeto abrange desde o processamento e unificação de dados clínicos reais — provenientes de múltiplos hospitais e formatos — até o treinamento, otimização e diagnóstico de modelos preditivos para a **dose prescrita**, com foco em generalização, rastreabilidade e uso clínico seguro.
 
 ### 🏥 Contexto Clínico
 
-A **varfarina** é um anticoagulante amplamente utilizado para prevenir eventos tromboembólicos em pacientes com:
+A **warfarina** é um anticoagulante oral amplamente utilizado para prevenir eventos tromboembólicos em pacientes com:
+
 - Fibrilação atrial
 - Trombose venosa profunda
 - Embolia pulmonar
 - Válvulas cardíacas mecânicas
-- Outras condições de risco trombótico
+- Outras condições de risco trombótico elevado
 
-O monitoramento é realizado através do **INR (International Normalized Ratio)**, que deve permanecer dentro de uma faixa terapêutica específica (geralmente 2.0-3.5) para garantir eficácia sem risco de sangramento.
+O monitoramento é realizado através do **INR (International Normalized Ratio)**, que deve permanecer dentro de uma faixa terapêutica específica (geralmente 2,0–3,5, dependendo da indicação) para garantir eficácia anticoagulante sem risco de sangramento excessivo. A dose de warfarina é o principal instrumento de ajuste desse equilíbrio.
 
 ### ⚠️ Desafios Atuais
 
-- **Alta variabilidade individual** na resposta à varfarina
-- **Janela terapêutica estreita** (risco de hemorragia ou trombose)
-- **Ajustes empíricos** baseados em protocolos genéricos
-- **Falta de ferramentas preditivas** personalizadas
-- **Necessidade de monitoramento frequente** (custo e desconforto ao paciente)
+- Alta **variabilidade individual** na resposta à warfarina (genética, dieta, interações medicamentosas)
+- **Janela terapêutica estreita**: pequenas variações de dose geram risco de hemorragia ou trombose
+- Ajustes predominantemente **empíricos** baseados em protocolos genéricos
+- Ausência de **ferramentas preditivas personalizadas** integradas ao fluxo clínico
+- Necessidade de **monitoramento frequente** com exames laboratoriais (custo e desconforto ao paciente)
 
 ---
 
 ## 💡 Problema Clínico
 
-### 🔴 Desafios na Dosagem de Varfarina
+### Desafios na Dosagem de Warfarina
 
-| Problema | Impacto | Frequência |
-|----------|---------|------------|
-| **INR Fora da Faixa** | Risco de sangramento ou trombose | 30-50% dos pacientes |
-| **Ajustes Empíricos** | Tempo prolongado para estabilização | Comum |
-| **Variabilidade Individual** | Necessidade de monitoramento intensivo | Alta |
-| **Interações Medicamentosas/Alimentares** | Flutuações imprevisíveis no INR | Frequente |
+| Problema | Impacto | Frequência Estimada |
+|---|---|---|
+| Dose inadequada → INR fora da faixa | Risco de sangramento ou trombose | 30–50% dos pacientes |
+| Ajuste empírico sem suporte preditivo | Tempo prolongado de estabilização | Muito comum |
+| Variabilidade farmacocinética individual | Monitoramento intensivo necessário | Alta |
+| Interações medicamentosas e alimentares | Flutuações imprevisíveis no INR | Frequente |
 
-### 📊 Dados Importantes
+### Dados Epidemiológicos Relevantes
 
-- **~1-2% da população** faz uso de anticoagulantes orais
-- **30-40% do tempo** fora da faixa terapêutica ideal em tratamentos convencionais
-- **Risco de sangramento maior**: 1-3% ao ano
-- **Custo elevado** de monitoramento frequente
+- Aproximadamente **1–2% da população** faz uso de anticoagulantes orais
+- Pacientes em tratamento convencional passam **30–40% do tempo** fora da faixa terapêutica ideal
+- Risco de sangramento maior: **1–3% ao ano** em pacientes anticoagulados
+- O custo econômico e humano do monitoramento intensivo é elevado, especialmente em contextos de baixa renda
 
 ---
 
 ## 🚀 Solução Proposta
 
-### 🎯 Objetivo Principal
+### Objetivo Principal
 
-Desenvolver um **sistema inteligente de predição de INR** que:
+Desenvolver um **sistema inteligente de predição da dose prescrita de warfarina** que:
 
-1. **Prediz o valor futuro de INR** com base em:
-   - Histórico de INR do paciente
-   - Dosagem atual de varfarina
-   - Características temporais (sazonalidade, tendências)
+1. **Prediz a dose semanal adequada** com base em:
+   - Histórico de INR e doses anteriores do paciente
+   - Features temporais derivadas (lags, médias móveis, mês)
+   - Características demográficas quando disponíveis (idade, sexo)
    - Padrões individuais de resposta
 
-2. **Recomenda ajustes de dosagem** personalizados:
-   - ✅ **Manter** dose atual
-   - 📉 **Reduzir** em 5%, 10% ou 15%
-   - 📈 **Aumentar** em 5%, 10% ou 15%
+2. **Suporta o raciocínio clínico** com:
+   - Métricas de desempenho por modelo e por dataset
+   - Diagnóstico automático de overfitting, data drift e data leakage
+   - Visualizações comparativas para embasar a escolha do modelo
 
-3. **Fornece confiabilidade** da predição:
-   - Intervalos de confiança
-   - Métricas de incerteza
-   - Alertas de risco
+3. **Mantém rastreabilidade** com:
+   - Versionamento automático de modelos treinados
+   - Registro de hiperparâmetros, métricas e metadata por experimento
+   - Reprodutibilidade garantida por seed fixo
 
-### 🎁 Benefícios Esperados
+### Benefícios Esperados
 
-- ✅ **Redução do tempo** fora da faixa terapêutica
-- ✅ **Diminuição de eventos adversos** (sangramento/trombose)
-- ✅ **Personalização** do tratamento
-- ✅ **Redução de custos** com monitoramento
-- ✅ **Melhora da qualidade de vida** do paciente
+- ✅ Redução do tempo fora da faixa terapêutica
+- ✅ Diminuição de eventos adversos relacionados à subdose ou superdose
+- ✅ Personalização do tratamento com base em histórico individual
+- ✅ Redução de custos com consultas e exames de monitoramento
+- ✅ Suporte à decisão clínica com base em evidências quantitativas
 
 ---
 
 ## 🏗️ Arquitetura do Sistema
+
 ```mermaid
 graph TB
-    A[📊 Dados Brutos<br/>Planilhas Excel] --> B[🔧 Processamento<br/>INRDataManipulation]
-    B --> C[📈 Features Engineering<br/>Lags, Médias Móveis, Sazonalidade]
-    C --> D[🤖 Treinamento ML<br/>ModelTrainer]
-    
-    D --> E1[XGBoost]
-    D --> E2[LightGBM]
-    D --> E3[Random Forest]
-    D --> E4[ElasticNet]
-    
-    E1 --> F[🎯 Otimização Optuna<br/>Hiperparâmetros]
-    E2 --> F
-    E3 --> F
-    E4 --> F
-    
-    F --> G[📊 Validação<br/>TimeSeriesSplit CV]
-    G --> H[🔍 Diagnóstico<br/>Overfitting, Data Drift]
-    H --> I[💾 Modelo Final<br/>Deployment]
-    
-    I --> J[🩺 Predição INR]
-    J --> K[💊 Recomendação<br/>Dosagem]
-    
-    K --> L1[✅ Manter]
-    K --> L2[📉 Reduzir 5/10/15%]
-    K --> L3[📈 Aumentar 5/10/15%]
-    
+    A[📊 Dados Clínicos Brutos\nPlanilhas Excel — HM e HNE] --> B[🔧 DataManipulation\nEstruturação, tipos, ordenação]
+    B --> C1[📋 data_original\nDados brutos estruturados]
+    B --> C2[📋 data_original_final\nFeatures temporais adicionadas]
+    B --> C3[📅 data_weekly\nInterpolação semanal]
+    B --> C4[📅 data_weekly_final\nInterpolação + features temporais]
+
+    C1 & C2 & C3 & C4 --> D[🔄 data_unification.ipynb\nUnificação multi-paciente\nSplit train/test estratificado por dose]
+
+    D --> E[📂 Datasets Unificados\noriginal / original_final\noriginal_merged / original_merged_final]
+
+    E --> F[🤖 ModelTrainer\nds_prediction.ipynb]
+
+    F --> G1[XGBoost]
+    F --> G2[LightGBM]
+    F --> G3[Random Forest]
+    F --> G4[ElasticNet]
+
+    G1 & G2 & G3 & G4 --> H[🎯 Otimização Optuna\nTPE + TimeSeriesSplit CV\nMedianPruner por fold]
+
+    H --> I[🔍 Diagnóstico\nOverfitting, Data Drift\nData Leakage, Feature Importance]
+
+    I --> J[📊 Comparação de Modelos\nMAE / RMSE / R² / MAPE\nGap treino-teste / KS Test]
+
+    J --> K[💾 Modelo Salvo\n.pkl + params.json\nmetadata.json + diagnostics.json]
+
+    K --> L[💊 Predição da Dose Prescrita\nDose semanal recomendada em mg]
+
     style A fill:#e1f5ff
-    style I fill:#d4edda
-    style K fill:#fff3cd
-    style J fill:#f8d7da
+    style E fill:#fff3cd
+    style K fill:#d4edda
+    style L fill:#f8d7da
 ```
 
 ---
 
 ## ✨ Funcionalidades
 
-### 📊 1. Manipulação e Limpeza de Dados
-```python
-from data_manipulation import INRDataManipulation
-```
+### 1. Manipulação e Estruturação de Dados — `DataManipulation`
 
-**Recursos:**
-- ✅ Leitura automática de Excel/CSV
-- ✅ Interpolação semanal de dados faltantes
-- ✅ Criação de features temporais (lags, médias móveis)
-- ✅ Detecção e tratamento de outliers
-- ✅ Visualização da série temporal
+Classe central de pré-processamento que recebe dados brutos de pacientes individuais e produz quatro versões padronizadas do dataset:
 
-### 🔄 2. Processamento em Lote
-```python
-📂 datasets_union.ipynb
-```
+- **Renomeação e tipagem automática** de colunas para schema unificado
+- **Ordenação temporal** e reset de índice por paciente
+- **Cálculo de `days_since_last_record`** — intervalo entre consultas consecutivas
+- **Interpolação semanal** (`data_weekly`): geração de registros semanais regulares com interpolação linear de INR e propagação de dose
+- **Feature engineering temporal** (`_final`): lags de INR e dose (1–4 semanas), médias móveis, mês do ano
+- **Marcação de registros gerados** (`generated=0/1`) para distinção entre dados reais e interpolados
+- **Visualização da série temporal** com faixa terapêutica alvo, pontos reais e interpolados
 
-**Recursos:**
-- ✅ Processamento paralelo de múltiplos arquivos
-- ✅ Unificação de datasets com separações definidas de dados
-- ✅ Visualização e tratamento dos dados
+### 2. Unificação Multi-paciente — `data_unification.ipynb`
 
-### 🤖 3. Treinamento com Machine Learning
-```python
-from training_model import ModelTrainer
-```
+Pipeline de processamento em lote que orquestra a `DataManipulation` para toda a base de pacientes:
 
-**Modelos Suportados:**
-- 🌳 **XGBoost** - Gradient Boosting otimizado
-- 💡 **LightGBM** - Gradient Boosting eficiente
-- 🌲 **Random Forest** - Ensemble de árvores
-- 📏 **ElasticNet** - Regressão linear regularizada
+- Processamento individual e paralelo por paciente com tratamento de erros
+- Concatenação e ordenação global dos quatro datasets (original, original_final, weekly, weekly_final)
+- Análise de dados faltantes por paciente e remoção de pacientes com `dose_semanal` ausente acima do limiar configurável
+- Split temporal train/test estratificado por faixa de dose (tercis) para evitar viés de distribuição
+- Salvamento dos datasets prontos para treinamento em Excel
 
-**Otimização Automática de Hiperparâmetros:**
-- ✅ **Validação cruzada** temporal (TimeSeriesSplit)
-- ✅ **Penalização de variância** nos scores
-- ✅ **Visualizações** automáticas de otimização
+### 3. Incremento de Features — `data_incremention.ipynb`
 
-**Diagnóstico e Validação:**
-- 📊 MAE (Mean Absolute Error)
-- 📊 RMSE (Root Mean Squared Error)
-- 📊 R² Score
-- 📊 Gap MAE (Treino vs Teste)
-- 📊 KS Test p-value (Data Drift)
+Pipeline complementar que enriquece os datasets com features demográficas:
 
-### 💾 6. Salvamento e Versionamento
-```python
-📂 trained_models/modelo_data
-```
+- Extração de **data de nascimento** de planilhas do HM e HNE (múltiplos formatos)
+- Padronização e deduplicação de nomes de pacientes (remoção de acentos, espaços, extensões de arquivo)
+- Merge com datasets existentes priorizando dados do HM com fallback para HNE
+- **Cálculo de idade** em anos completos na data de cada exame
+- Adição manual de **sexo** como feature categórica
+- Geração dos datasets `original_merged` e `original_merged_final`
 
-**Arquivos Salvos:**
-- 📦 `model.pkl` - Modelo treinado
-- 📄 `params.json` - Hiperparâmetros
-- 📄 `metadata.json` - Métricas e informações
-- 📄 `diagnostics.json` - Resultados de diagnóstico
-- 📄 `README.txt` - Documentação de uso
+### 4. Treinamento com Machine Learning — `ModelTrainer`
 
-### 💊 7. Sistema de Recomendação de Dosagem
-```python
-# Predição de INR
-inr_predicted = model.predict(X_new)[0]
-current_inr = last_inr_value
-target_range = (2.5, 3.5)
+Classe que encapsula o ciclo completo de treinamento, otimização e diagnóstico:
 
-# Sistema de decisão
-recommendation = recommend_dose_adjustment(
-    predicted_inr=inr_predicted,
-    current_inr=current_inr,
-    target_range=target_range,
-    current_dose=current_dose
-)
+**Modelos suportados:**
+- 🌳 **XGBoost** — gradient boosting robusto com regularização L1/L2
+- 💡 **LightGBM** — gradient boosting eficiente com crescimento leaf-wise
+- 🌲 **Random Forest** — ensemble de árvores com OOB no modelo final
+- 📏 **ElasticNet** — regressão linear com regularização L1+L2 via pipeline de escalonamento
 
-# Saída:
-# {
-#   'action': 'reduce',
-#   'percentage': 10,
-#   'new_dose': 40.5,  # mg/semana
-#   'confidence': 0.85,
-#   'reason': 'INR previsto acima da faixa terapêutica'
-# }
-```
+**Otimização de hiperparâmetros:**
+- Algoritmo TPE (Tree-structured Parzen Estimator) via Optuna
+- Validação cruzada temporal (`TimeSeriesSplit`) com pruning por fold (MedianPruner)
+- Penalização configurável da variância dos scores entre folds
+- 80–150 trials por modelo com timeout configurável
 
-**Ações Possíveis:**
-- ✅ **Manter** - INR dentro da faixa (±10% da meta)
-- 📉 **Reduzir** - INR acima da faixa
-  - 5% - Levemente acima
-  - 10% - Moderadamente acima
-  - 15% - Significativamente acima
-- 📈 **Aumentar** - INR abaixo da faixa
-  - 5% - Levemente abaixo
-  - 10% - Moderadamente abaixo
-  - 15% - Significativamente abaixo
+**Diagnóstico automático:**
+- MAE, RMSE, R², MAPE no treino e no teste
+- Gap de overfitting com interpretação automática (aceitável / atenção / crítico)
+- KS Test para detecção de data drift entre treino e teste
+- Verificação de data leakage por correlação de features com o alvo
+- Análise de feature importance
+
+### 5. Comparação de Modelos
+
+- Tabela comparativa completa com todas as métricas por modelo
+- Visualizações: MAE/RMSE/R² treino vs teste, heatmap de métricas normalizadas, gap de overfitting, ranking por MAE com medalhas
+- Tempo de treinamento por modelo
+
+### 6. Salvamento e Versionamento — `save_model`
+
+- `model.pkl` — modelo treinado serializado (joblib)
+- `params.json` — hiperparâmetros otimizados
+- `metadata.json` — métricas, informações do experimento e timestamp
+- `diagnostics.json` — resultados completos de diagnóstico
+- `README.txt` — documentação de uso do modelo salvo
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-### 📚 Core Libraries
+### Core
 
 | Tecnologia | Versão | Uso |
-|------------|--------|-----|
+|---|---|---|
 | **Python** | 3.8+ | Linguagem base |
-| **pandas** | 1.5+ | Manipulação de dados |
+| **pandas** | 1.5+ | Manipulação e transformação de dados |
 | **NumPy** | 1.24+ | Computação numérica |
-| **scikit-learn** | 1.3+ | ML básico e preprocessamento |
+| **scikit-learn** | 1.3+ | Preprocessamento, CV e pipelines |
 
-### 🤖 Machine Learning
+### Machine Learning
 
 | Tecnologia | Versão | Uso |
-|------------|--------|-----|
-| **XGBoost** | 2.0+ | Gradient Boosting |
+|---|---|---|
+| **XGBoost** | 2.0+ | Gradient Boosting otimizado |
 | **LightGBM** | 4.0+ | Gradient Boosting eficiente |
-| **Optuna** | 3.0+ | Otimização de hiperparâmetros |
+| **Optuna** | 3.0+ | Otimização bayesiana de hiperparâmetros |
 
-### 📊 Visualização e Análise
+### Visualização e Análise
 
 | Tecnologia | Versão | Uso |
-|------------|--------|-----|
+|---|---|---|
 | **Matplotlib** | 3.7+ | Gráficos base |
 | **Seaborn** | 0.12+ | Visualizações estatísticas |
-| **SciPy** | 1.10+ | Testes estatísticos |
+| **SciPy** | 1.10+ | Testes estatísticos (KS Test) |
 
-### 💾 Armazenamento e I/O
+### I/O e Serialização
 
 | Tecnologia | Versão | Uso |
-|------------|--------|-----|
-| **openpyxl** | 3.1+ | Leitura/escrita Excel |
+|---|---|---|
+| **openpyxl** | 3.1+ | Leitura e escrita de Excel |
 | **joblib** | 1.3+ | Serialização de modelos |
 
 ---
@@ -291,12 +277,14 @@ recommendation = recommend_dose_adjustment(
 - Git (opcional)
 
 ### Passo 1: Clonar o Repositório
+
 ```bash
-git clone https://github.com/LabTEVE/inr-prediction.git
-cd inr-prediction
+git clone https://github.com/[usuario]/warfarina-dose-prediction.git
+cd warfarina-dose-prediction
 ```
 
 ### Passo 2: Criar Ambiente Virtual (Recomendado)
+
 ```bash
 # Windows
 python -m venv venv
@@ -308,11 +296,13 @@ source venv/bin/activate
 ```
 
 ### Passo 3: Instalar Dependências
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### Passo 4: Verificar Instalação
+
 ```bash
 python -c "import xgboost, lightgbm, optuna; print('✅ Instalação bem-sucedida!')"
 ```
@@ -321,404 +311,366 @@ python -c "import xgboost, lightgbm, optuna; print('✅ Instalação bem-sucedid
 
 ## 📖 Guia de Uso
 
-### 🎬 Tutorial Completo
+### 1. Processar dados de um paciente individual
 
-#### 1️⃣ Preparar Dados
 ```python
-from data_manipulation import INRDataManipulation
-
-# Processar dados de um paciente
-inr_data = INRDataManipulation(
-    path="data/paciente_001.xlsx",
-    sheet_name="TTR"
-)
-
-# Obter dataset processado
-data_final = inr_data.get_data_final()
-features = inr_data.get_features_inr()
-
-# Visualizar série temporal
-inr_data.plot_inr()
-```
-
-#### 2️⃣ Dividir Dados (Temporal Split)
-```python
+from models.data_manipulator import DataManipulation
 import pandas as pd
 
-# Split temporal: 80% treino, 20% teste
-split_index = int(len(data_final) * 0.8)
+# Carregar dados brutos do paciente
+df_raw = pd.read_excel("data/original.xlsx", sheet_name="full")
+df_paciente = df_raw[df_raw['PACIENTE_ARQUIVO'] == 'NOME_PACIENTE']
 
-train_data = data_final.iloc[:split_index]
-test_data = data_final.iloc[split_index:]
+# Instanciar e processar
+dm = DataManipulation(data=df_paciente)
 
-X_train = train_data[features]
-y_train = train_data['inr']
+# Obter as quatro versões do dataset
+data_original, data_original_final = dm.get_data_original()
+data_weekly, data_weekly_final     = dm.get_data_weekly()
 
-X_test = test_data[features]
-y_test = test_data['inr']
+# Visualizar série temporal
+dm.plot_inr()
 ```
 
-#### 3️⃣ Treinar Modelos
+### 2. Unificar dados de múltiplos pacientes
+
 ```python
-from training_model import ModelTrainer
+# Executar o notebook data_unification.ipynb
+# Ele processa todos os pacientes, aplica filtros de qualidade e
+# salva os datasets prontos em data/ e data/split_data_training/
+```
 
-# Inicializar treinador
-trainer = ModelTrainer(X_train, y_train, random_state=42, n_splits=5)
+### 3. Treinar modelos
 
-# Treinar múltiplos modelos
-results = trainer.train_all_models(
-    n_trials_dict={
-        'xgboost': 100,
-        'lightgbm': 100,
-        'randomforest': 80,
-        'elasticnet': 60
-    }
+```python
+from models.training_model import ModelTrainer
+import pandas as pd
+
+df_train = pd.read_excel("data/split_data_training/original/train.xlsx")
+df_test  = pd.read_excel("data/split_data_training/original/test.xlsx")
+
+TARGET_COL = "dose_prescrita"
+DATE_COL   = "test_data"
+NAME_COL   = "paciente"
+
+features = [c for c in df_train.columns
+            if c not in [TARGET_COL, DATE_COL, NAME_COL, "fonte_dados"]]
+
+X_train, y_train = df_train[features], df_train[TARGET_COL]
+X_test,  y_test  = df_test[features],  df_test[TARGET_COL]
+
+trainer = ModelTrainer(X_train=X_train, y_train=y_train,
+                       random_state=42, n_splits=5, verbose=True)
+```
+
+### 4. Otimizar e diagnosticar cada modelo
+
+```python
+# Treinar e otimizar com Optuna
+params_xgb, model_xgb, study_xgb = trainer.train_xgboost(
+    n_trials=150, timeout=3600, plot_results=True,
+    output_dir_plots="dose_prescrita_results/original/optimization/"
+)
+
+# Diagnosticar no conjunto de teste
+diagnostics_xgb = trainer.diagnose_model(
+    model=model_xgb, X_test=X_test, y_test=y_test,
+    model_name="XGBoost",
+    output_dir="dose_prescrita_results/original/diagnostics/"
+)
+
+# Repetir para LightGBM, RandomForest e ElasticNet
+```
+
+### 5. Comparar todos os modelos
+
+```python
+trainer.compare_all_models(
+    output_dir="dose_prescrita_results/original/comparison",
+    name="original"
 )
 ```
 
-#### 4️⃣ Avaliar e Diagnosticar
+### 6. Salvar o melhor modelo
+
 ```python
-# Diagnosticar cada modelo
-for model_name, (params, model, study, *rest) in results.items():
-    scaler = rest[0] if rest and model_name == "ElasticNet" else None
-    
-    diagnostics = trainer.diagnose_model(
-        model=model,
-        X_test=X_test,
-        y_test=y_test,
-        model_name=model_name,
-        scaler=scaler
-    )
-
-# Comparar todos os modelos
-trainer.compare_all_models()
-```
-
-#### 5️⃣ Selecionar e Salvar Melhor Modelo
-```python
-# Obter melhor modelo
-best_name, best_model, best_params, best_mae = trainer.get_best_model()
-
-print(f"🏆 Melhor modelo: {best_name} (MAE: {best_mae:.4f})")
-
-# Salvar para produção
-saved_files = trainer.save_model(
-    model_name=best_name,
-    output_dir="models/production",
+trainer.save_model(
+    model_name="XGBoost",
+    output_dir="dose_prescrita_results/original/trained_models/xgboost",
+    include_diagnostics=True,
     compress=True
 )
 ```
 
-#### 6️⃣ Fazer Predições
+### 7. Carregar modelo salvo para predição
+
 ```python
-# Carregar modelo de produção
 model, metadata = ModelTrainer.load_model_complete(
-    base_name="XGBoost_20240315_143022",
-    model_dir="models/production"
+    base_name="XGBoost_YYYYMMDD_HHMMSS",
+    model_dir="dose_prescrita_results/original/trained_models/xgboost"
 )
 
-# Predição de INR
-new_data = X_test.iloc[-1:].copy()
-predicted_inr = model.predict(new_data)[0]
-
-print(f"📊 INR Previsto: {predicted_inr:.2f}")
-```
-
-#### 7️⃣ Recomendar Ajuste de Dose
-```python
-def recommend_dose_adjustment(predicted_inr, target_low, target_high, 
-                              current_dose, tolerance=0.1):
-    """
-    Recomenda ajuste de dosagem baseado no INR previsto.
-    
-    Returns:
-        dict: {'action': str, 'percentage': int, 'new_dose': float}
-    """
-    target_mid = (target_low + target_high) / 2
-    deviation = abs(predicted_inr - target_mid) / target_mid
-    
-    # Dentro da faixa (±10% da meta)
-    if target_low <= predicted_inr <= target_high:
-        if deviation < tolerance:
-            return {
-                'action': 'manter',
-                'percentage': 0,
-                'new_dose': current_dose,
-                'message': f'✅ INR previsto dentro da faixa ({predicted_inr:.2f})'
-            }
-    
-    # Acima da faixa
-    if predicted_inr > target_high:
-        if predicted_inr > target_high * 1.3:
-            pct = 15
-        elif predicted_inr > target_high * 1.15:
-            pct = 10
-        else:
-            pct = 5
-        
-        return {
-            'action': 'reduzir',
-            'percentage': pct,
-            'new_dose': current_dose * (1 - pct/100),
-            'message': f'📉 Reduzir dose em {pct}% (INR previsto: {predicted_inr:.2f})'
-        }
-    
-    # Abaixo da faixa
-    if predicted_inr < target_low:
-        if predicted_inr < target_low * 0.7:
-            pct = 15
-        elif predicted_inr < target_low * 0.85:
-            pct = 10
-        else:
-            pct = 5
-        
-        return {
-            'action': 'aumentar',
-            'percentage': pct,
-            'new_dose': current_dose * (1 + pct/100),
-            'message': f'📈 Aumentar dose em {pct}% (INR previsto: {predicted_inr:.2f})'
-        }
-
-# Usar
-recommendation = recommend_dose_adjustment(
-    predicted_inr=predicted_inr,
-    target_low=2.5,
-    target_high=3.5,
-    current_dose=45.0  # mg/semana
-)
-
-print(recommendation['message'])
-print(f"💊 Nova dose: {recommendation['new_dose']:.1f} mg/semana")
+dose_predita = model.predict(X_test.iloc[-1:])[0]
+print(f"💊 Dose prescrita prevista: {dose_predita:.1f} mg/semana")
 ```
 
 ---
 
 ## 📁 Estrutura do Projeto
+
 ```
-inr-prediction/
+warfarina-dose-prediction/
+│
 ├── 📂 data/
-│   ├── raw/                    # Dados brutos (Excel)
-│   ├── processed/              # Dados processados
-│   └── unified/                # Dados unificados
+│   ├── original.xlsx                  # Dataset base estruturado (todos os pacientes)
+│   ├── original_final.xlsx            # Dataset base com features temporais
+│   ├── original_merged.xlsx           # Dataset com features demográficas (idade, sexo)
+│   ├── original_merged_final.xlsx     # Dataset com demográficas + features temporais
+│   ├── weekly.xlsx                    # Dataset com interpolação semanal
+│   ├── weekly_final.xlsx              # Interpolação semanal + features temporais
+│   │
+│   └── 📂 split_data_training/        # Splits train/test prontos para treinamento
+│       ├── original/
+│       │   ├── train.xlsx
+│       │   └── test.xlsx
+│       ├── original_final/
+│       │   ├── train.xlsx
+│       │   └── test.xlsx
+│       ├── original_merged/
+│       │   ├── train.xlsx
+│       │   └── test.xlsx
+│       └── original_merged_final/
+│           ├── train.xlsx
+│           └── test.xlsx
 │
-├── 📂 models/
-│   ├── development/            # Modelos em desenvolvimento
-│   ├── production/             # Modelos em produção
-│   └── experiments/            # Experimentos diversos
+├── 📂 dose_prescrita_results/         # Resultados dos experimentos de treinamento
+│   ├── original/
+│   │   ├── comparison/                # Plots e tabelas de comparação entre modelos
+│   │   ├── diagnostics/               # Gráficos e JSON de diagnóstico por modelo
+│   │   ├── optimization/              # Histórico e plots da otimização Optuna
+│   │   └── trained_models/            # Modelos serializados (.pkl) + metadata
+│   ├── original_final/
+│   │   └── [mesma estrutura acima]
+│   ├── original_merged/
+│   │   └── [mesma estrutura acima]
+│   └── original_merged_final/
+│       └── [mesma estrutura acima]
 │
-├── 📂 src/
-│   ├── data_manipulation.py    # Classe INRDataManipulation
-│   ├── training_model.py       # Classe ModelTrainer
-│   ├── batch_processor.py      # MultipleFilesProcessor
-│   └── utils.py                # Funções auxiliares
+├── 📂 models/                         # Código-fonte principal
+│   ├── data_manipulator.py            # Classe DataManipulation
+│   └── training_model.py              # Classe ModelTrainer
 │
-├── 📂 notebooks/
-│   ├── 01_exploratory_analysis.ipynb
-│   ├── 02_feature_engineering.ipynb
-│   ├── 03_model_training.ipynb
-│   ├── 04_model_evaluation.ipynb
-│   └── 05_production_pipeline.ipynb
+├── 📂 versao_inr/                     # Versão anterior do projeto (predição de INR)
+│   ├── inr_results/
+│   └── inr_prediction.ipynb
 │
-├── 📂 docs/
-│   ├── user_guide.md
-│   ├── api_reference.md
-│   └── clinical_protocol.md
-│
-├── 📂 tests/
-│   ├── test_data_manipulation.py
-│   ├── test_model_trainer.py
-│   └── test_recommendations.py
-│
+├── 📄 data_incremention.ipynb         # Pipeline de enriquecimento demográfico
+├── 📄 data_unification.ipynb          # Pipeline de unificação multi-paciente
+├── 📄 ds_prediction.ipynb             # Notebook principal de treinamento e avaliação
 ├── 📄 requirements.txt
-├── 📄 README.md
-├── 📄 LICENSE
-└── 📄 .gitignore
+└── 📄 README.md
 ```
 
 ---
 
 ## 🔬 Metodologia
 
-### 1. Coleta e Preparação de Dados
+### 1. Coleta e Estruturação de Dados
 
-#### Dados de Entrada (por paciente)
-- 📅 **Data do exame** (Test Date)
-- 💉 **Valor de INR** medido
-- 💊 **Dose semanal** de varfarina (mg)
-- 📊 **Faixa terapêutica** alvo (low_range, high_range)
+Os dados clínicos são provenientes de dois hospitais (HM e HNE) em formatos distintos, contendo:
 
-#### Pré-processamento
-1. **Limpeza**: Remoção de outliers, tratamento de valores faltantes
-2. **Interpolação semanal**: Padronização temporal dos dados
-3. **Feature Engineering**: Criação de variáveis derivadas
+| Campo | Descrição |
+|---|---|
+| `paciente` | Identificador do paciente |
+| `test_data` | Data do exame de INR |
+| `inr` | Valor de INR medido |
+| `dose_semanal` | Dose semanal de warfarina em mg |
+| `dose_prescrita` | **Alvo do modelo** — dose prescrita pelo médico em mg |
+| `inr_min` / `inr_max` | Faixa terapêutica alvo individual |
+| `inr_medio_alvo` | INR alvo médio |
+| `fonte_dados` | Hospital de origem |
+
+A classe `DataManipulation` padroniza nomenclaturas, ordena temporalmente, aplica tipagem adequada e calcula `days_since_last_record` antes de qualquer derivação.
 
 ### 2. Feature Engineering
 
-#### Features Temporais
-```python
-# Lags do INR (dependência temporal)
-- inr_lag_1, inr_lag_2, inr_lag_3, inr_lag_4
+```
+Features derivadas de INR:
+├── inr_lag_1, inr_lag_2, inr_lag_3, inr_lag_4     (lags de 1 a 4 semanas)
+├── inr_roll_window_2, inr_roll_window_4             (médias móveis com shift=1)
 
-# Médias móveis (suavização)
-- inr_roll_mean_2, inr_roll_mean_4
+Features derivadas de dose semanal:
+├── dose_semanal_lag_1, dose_semanal_lag_2           (lags de dose)
+├── dose_semanal_roll_window_2                       (média móvel com shift=1)
 
-# Sazonalidade
-- weekofyear, month, year
+Features temporais:
+├── month                                            (mês do exame)
+├── days_since_last_record                           (intervalo entre consultas)
 
-# Dose
-- dose_semanal, generated (flag de interpolação)
+Features demográficas (datasets _merged):
+├── idade                                            (calculada na data do exame)
+└── sexo                                             (variável categórica)
 ```
 
-#### Estratégia de Features
-- ✅ **Apenas dados históricos** (sem data leakage)
-- ✅ **Shift apropriado** nas médias móveis
-- ✅ **Remoção de primeiras linhas** sem lags completos
+Todas as médias móveis utilizam `shift(1)` para evitar data leakage. As primeiras linhas sem lags completos são removidas após o feature engineering.
 
-### 3. Modelagem
+### 3. Interpolação Semanal
 
-#### Abordagem de Validação
-```python
-# TimeSeriesSplit com 5 folds
-# Sempre treinar no passado, validar no futuro
-Fold 1: Train[1-100] → Test[101-120]
-Fold 2: Train[1-120] → Test[121-140]
-Fold 3: Train[1-140] → Test[141-160]
-Fold 4: Train[1-160] → Test[161-180]
-Fold 5: Train[1-180] → Test[181-200]
+Para os datasets `weekly`, registros com frequência irregular são padronizados para intervalos semanais de 7 dias (tolerância de ±3 dias). Registros reais são priorizados; semanas sem exame recebem interpolação linear do INR e propagação da dose mais recente. A coluna `generated` distingue dados reais (0) de interpolados (1).
+
+### 4. Split Train/Test
+
+O split é feito de forma **estratificada por faixa de dose** (tercis da distribuição de `dose_semanal`) para garantir representatividade das diferentes faixas de dosagem em ambos os conjuntos. O conjunto de teste tem no mínimo 1.500–2.000 registros. A divisão é temporal dentro de cada paciente (80% treino, 20% teste).
+
+### 5. Modelagem e Otimização
+
+**Validação cruzada temporal:**
+```
+TimeSeriesSplit com n_splits=5
+Fold 1: Train[t0..t_n1] → Val[t_n1..t_n2]
+Fold 2: Train[t0..t_n2] → Val[t_n2..t_n3]
+...
+Fold 5: Train[t0..t_n4] → Val[t_n4..t_n5]
 ```
 
-#### Otimização de Hiperparâmetros
-- **Algoritmo**: TPE (Tree-structured Parzen Estimator)
-- **Trials**: 60-100 por modelo
-- **Métrica**: MAE (Mean Absolute Error)
-- **Penalização**: Variância dos scores CV
-- **Pruning**: MedianPruner para trials ruins
+**Otimização por Optuna:**
+- Algoritmo: TPE (Tree-structured Parzen Estimator)
+- Trials: 80–150 por modelo
+- Função objetivo: `MAE + penalty_weight × std(MAE_folds)` — penaliza modelos instáveis
+- Pruning: MedianPruner ativado por fold a partir do fold 2
+- Seed fixo por reprodutibilidade
 
-#### Modelos Testados
+### 6. Diagnóstico
 
-| Modelo | Características | Uso Típico |
-|--------|-----------------|------------|
-| **XGBoost** | Gradient Boosting robusto, regularização L1/L2 | Alta performance, dados estruturados |
-| **LightGBM** | Gradient Boosting eficiente, leaf-wise growth | Datasets grandes, rapidez |
-| **Random Forest** | Ensemble de árvores, robusto a outliers | Baseline, interpretabilidade |
-| **ElasticNet** | Regressão linear, L1+L2, seleção de features | Explicabilidade, linearidade |
-
-### 4. Avaliação
-
-#### Métricas Primárias
-- **MAE** (Mean Absolute Error) - Erro médio em unidades de INR
-- **RMSE** (Root Mean Squared Error) - Penaliza erros grandes
-- **R²** (Coeficiente de Determinação) - Variância explicada
-
-#### Diagnósticos
-- ✅ **Overfitting**: Gap entre treino e teste < 15%
-- ✅ **Data Drift**: KS test p-value > 0.05
-- ✅ **Data Leakage**: Correlações < 0.95
-- ✅ **Estabilidade**: Baixa variância nos folds CV
-
-### 5. Deploy e Monitoramento
-
-#### Pipeline de Produção
-1. Carregar modelo otimizado
-2. Validar entrada de dados
-3. Gerar predição de INR
-4. Calcular recomendação de dose
-5. Retornar com intervalo de confiança
-
-#### Monitoramento Contínuo
-- 📊 Drift de dados (distribuição de features)
-- 📊 Performance degradation (MAE ao longo do tempo)
-- 📊 Calibração de predições
+| Verificação | Critério |
+|---|---|
+| Overfitting | Gap MAE (treino vs teste) com interpretação automática |
+| Data Drift | KS Test p-value > 0,05 (distribuições semelhantes) |
+| Data Leakage | Correlação de features com alvo < 0,95 |
+| Estabilidade CV | Desvio padrão dos folds reportado |
 
 ---
 
 ## 📊 Resultados
 
-### Performance dos Modelos (Exemplo)
+### Experimentos Realizados
 
-| Modelo | MAE (CV) | MAE (Test) | RMSE (Test) | R² (Test) | Tempo Treino |
-|--------|----------|------------|-------------|-----------|--------------|
-| **XGBoost** | 0.285 | 0.312 | 0.421 | 0.847 | 15 min |
-| **LightGBM** | 0.291 | 0.318 | 0.428 | 0.842 | 8 min |
-| **Random Forest** | 0.308 | 0.335 | 0.445 | 0.831 | 22 min |
-| **ElasticNet** | 0.342 | 0.371 | 0.489 | 0.798 | 2 min |
+Quatro variantes de dataset foram utilizadas nos experimentos, cada uma com quatro modelos (XGBoost, LightGBM, Random Forest, ElasticNet):
 
-> **Nota**: Resultados ilustrativos. Performance real depende do dataset específico.
+| Dataset | Features Adicionais | Objetivo |
+|---|---|---|
+| `original` | Apenas dados clínicos base | Baseline |
+| `original_final` | + Features temporais (lags, médias móveis, mês) | Efeito do feature engineering |
+| `original_merged` | + Idade e sexo | Efeito das features demográficas |
+| `original_merged_final` | + Demográficas + features temporais | Melhor combinação |
 
-### Interpretação Clínica
+### Performance dos Modelos
 
-#### Exemplo de Predição
-```
-Paciente: João Silva
-INR Atual: 2.8
-Dose Atual: 45 mg/semana
-Faixa Alvo: 2.5 - 3.5
+> Os resultados abaixo serão preenchidos com os valores obtidos ao final dos experimentos.
 
-Predição:
-├── INR Previsto: 3.2 (IC 95%: 2.9 - 3.5)
-├── Status: ✅ Dentro da faixa
-└── Recomendação: Manter dose (45 mg/semana)
-```
+#### Dataset: `original`
 
-#### Taxa de Acerto nas Recomendações
-- ✅ **Manter**: 85% de acerto (INR permanece na faixa)
-- 📉 **Reduzir**: 78% de acerto (INR reduz adequadamente)
-- 📈 **Aumentar**: 82% de acerto (INR aumenta adequadamente)
+| Modelo | MAE (CV) | MAE (Teste) | RMSE (Teste) | R² (Teste) | MAPE (Teste) | Gap MAE |
+|---|---|---|---|---|---|---|
+| **XGBoost** | — | — | — | — | — | — |
+| **LightGBM** | — | — | — | — | — | — |
+| **Random Forest** | — | — | — | — | — | — |
+| **ElasticNet** | — | — | — | — | — | — |
+
+#### Dataset: `original_final`
+
+| Modelo | MAE (CV) | MAE (Teste) | RMSE (Teste) | R² (Teste) | MAPE (Teste) | Gap MAE |
+|---|---|---|---|---|---|---|
+| **XGBoost** | — | — | — | — | — | — |
+| **LightGBM** | — | — | — | — | — | — |
+| **Random Forest** | — | — | — | — | — | — |
+| **ElasticNet** | — | — | — | — | — | — |
+
+#### Dataset: `original_merged`
+
+| Modelo | MAE (CV) | MAE (Teste) | RMSE (Teste) | R² (Teste) | MAPE (Teste) | Gap MAE |
+|---|---|---|---|---|---|---|
+| **XGBoost** | — | — | — | — | — | — |
+| **LightGBM** | — | — | — | — | — | — |
+| **Random Forest** | — | — | — | — | — | — |
+| **ElasticNet** | — | — | — | — | — | — |
+
+#### Dataset: `original_merged_final`
+
+| Modelo | MAE (CV) | MAE (Teste) | RMSE (Teste) | R² (Teste) | MAPE (Teste) | Gap MAE |
+|---|---|---|---|---|---|---|
+| **XGBoost** | — | — | — | — | — | — |
+| **LightGBM** | — | — | — | — | — | — |
+| **Random Forest** | — | — | — | — | — | — |
+| **ElasticNet** | — | — | — | — | — | — |
+
+### Diagnóstico Geral
+
+> A ser preenchido com os resultados dos diagnósticos (overfitting, drift, leakage) por dataset e modelo.
 
 ---
 
 ## 🗺️ Roadmap
 
-### ✅ Fase 1: MVP (Concluída)
-- [x] Processamento de dados individuais
-- [x] Feature engineering básico
-- [x] Treinamento de 4 modelos ML
-- [x] Sistema de diagnóstico
-- [x] Salvamento e versionamento
+### ✅ Fase 1: Estrutura Base (Concluída)
 
-### 🔄 Fase 2: Otimização (Em Andamento)
-- [x] Otimização automática com Optuna
-- [x] Processamento em lote
+- [x] Pipeline de processamento individual (`DataManipulation`)
+- [x] Interpolação semanal de dados faltantes
+- [x] Feature engineering temporal (lags, médias móveis, mês)
+- [x] Pipeline de unificação multi-paciente (`data_unification.ipynb`)
+- [x] Split train/test estratificado por faixa de dose
+- [x] Classe `ModelTrainer` com 4 modelos ML
+- [x] Otimização automática com Optuna (TPE + TimeSeriesSplit + MedianPruner)
+- [x] Diagnóstico automático (overfitting, drift, leakage, feature importance)
 - [x] Comparação automática de modelos
-- [ ] Sistema de recomendação de dosagem
-- [ ] API REST para predições
+- [x] Salvamento e versionamento de modelos
 
-### 📅 Fase 3: Produção (Planejada - Q2 2025)
-- [ ] Interface web (Dashboard)
-- [ ] Integração com sistemas hospitalares
-- [ ] Monitoramento de drift
-- [ ] Re-treinamento automático
-- [ ] Alertas em tempo real
+### 🔄 Fase 2: Enriquecimento e Avaliação (Em Andamento)
 
-### 🚀 Fase 4: Expansão (Planejada - Q3 2025)
-- [ ] Multi-paciente simultâneo
-- [ ] Incorporação de dados demográficos
-- [ ] Integração com farmacogenética
-- [ ] Modelo de deep learning (LSTM/Transformer)
-- [ ] App mobile para pacientes
+- [x] Extração de dados demográficos (idade, sexo) de múltiplas fontes
+- [x] Geração dos datasets `original_merged` e `original_merged_final`
+- [ ] Avaliação comparativa completa dos 4 datasets × 4 modelos (16 experimentos)
+- [ ] Análise do impacto do feature engineering e das features demográficas
+- [ ] Análise de feature importance consolidada entre experimentos
+
+### 📅 Fase 3: Produto Clínico (Planejada)
+
+- [ ] Sistema de recomendação de dosagem baseado na dose predita
+- [ ] API REST para predições em tempo real
+- [ ] Interface web para uso clínico (dashboard)
+- [ ] Integração com sistemas hospitalares (HIS/LIS)
+- [ ] Monitoramento de drift e degradação do modelo em produção
+- [ ] Re-treinamento automático com novos dados
+
+### 🚀 Fase 4: Expansão (Planejada)
+
+- [ ] Modelos de deep learning (LSTM / Transformer) para séries temporais
+- [ ] Incorporação de dados de farmacogenética
+- [ ] Suporte a múltiplos anticoagulantes (rivaroxabana, apixabana)
+- [ ] App mobile para acompanhamento do paciente
 
 ---
 
 ## 👥 Equipe
 
-### LabTEVE - Universidade Federal do Cariri
+### [Nome do Laboratório] — [Nome da Universidade]
 
 **Coordenação**
-- Prof. Dr. [Nome] - Coordenador do LabTEVE
-- Prof. Dr. [Nome] - Co-orientador
+- Prof. Dr. [Nome] — Coordenador do projeto
+- Prof. Dr. [Nome] — Co-orientador (opcional)
 
 **Equipe de Desenvolvimento**
-- [Nome] - Cientista de Dados
-- [Nome] - Desenvolvedor ML
-- [Nome] - Estatístico
+- [Nome] — [Papel]
+- [Nome] — [Papel]
+- [Nome] — [Papel]
 
 **Consultoria Clínica**
-- Dr. [Nome] - Cardiologista
-- Dr. [Nome] - Hematologista
+- Dr. [Nome] — [Especialidade]
 
 ### Instituições Parceiras
-- 🏥 Hospital [Nome]
-- 🏥 Clínica [Nome]
+
+- 🏥 [Hospital 1]
+- 🏥 [Hospital 2]
 
 ---
 
@@ -729,91 +681,65 @@ Contribuições são muito bem-vindas! Este é um projeto de pesquisa acadêmica
 ### Como Contribuir
 
 1. **Fork** o repositório
-2. Crie uma **branch** para sua feature (`git checkout -b feature/AmazingFeature`)
-3. **Commit** suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** para a branch (`git push origin feature/AmazingFeature`)
+2. Crie uma **branch** para sua feature (`git checkout -b feature/MinhaFeature`)
+3. **Commit** suas mudanças (`git commit -m 'Add: MinhaFeature'`)
+4. **Push** para a branch (`git push origin feature/MinhaFeature`)
 5. Abra um **Pull Request**
 
 ### Áreas de Contribuição
 
-- 🐛 **Reportar bugs**
-- 💡 **Sugerir features**
-- 📝 **Melhorar documentação**
-- 🧪 **Adicionar testes**
-- 🎨 **Melhorar visualizações**
-- 🏥 **Validação clínica**
+- 🐛 Reportar bugs e inconsistências
+- 💡 Sugerir novas features clínicas ou técnicas
+- 📝 Melhorar documentação
+- 🧪 Adicionar testes unitários
+- 📊 Propor novas visualizações ou métricas
+- 🏥 Validação clínica dos resultados
 
 ### Diretrizes
 
 - Siga o [PEP 8](https://pep8.org/) para código Python
-- Adicione testes para novas funcionalidades
-- Documente funções com docstrings
+- Documente funções com docstrings no padrão Google/NumPy
 - Mantenha commits atômicos e descritivos
+- Adicione testes para novas funcionalidades quando aplicável
 
 ---
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a **MIT License** - veja o arquivo [LICENSE](LICENSE) para detalhes.
-```
-Copyright (c) 2024 LabTEVE - Universidade Federal do Cariri
+Este projeto está licenciado sob a **MIT License** — veja o arquivo [LICENSE](LICENSE) para detalhes.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
+```
+Copyright (c) 2024 [Laboratório] — [Universidade]
 ```
 
 ---
 
 ## 📚 Citação
 
-Se você usar este projeto em sua pesquisa, por favor cite:
+Se você utilizar este projeto em sua pesquisa, por favor cite:
+
 ```bibtex
-@software{inr_prediction_2024,
-  author = {LabTEVE},
-  title = {Sistema de Predição de INR para Dosagem de Varfarina},
-  year = {2024},
-  publisher = {GitHub},
-  url = {https://github.com/LabTEVE/inr-prediction},
-  institution = {Universidade Federal do Cariri},
-  laboratory = {Laboratório de Tecnologia para o Ensino Virtual e Estatística}
+@software{warfarina_dose_prediction_2024,
+  author      = {[Autores]},
+  title       = {Sistema de Predição e Prescrição de Dosagem de Warfarina com Machine Learning},
+  year        = {2024},
+  publisher   = {GitHub},
+  url         = {https://github.com/[usuario]/warfarina-dose-prediction},
+  institution = {[Universidade]},
+  laboratory  = {[Laboratório]}
 }
 ```
 
 ---
 
-## 📞 Contato
-
-**LabTEVE - Laboratório de Tecnologia para o Ensino Virtual e Estatística**
-
-- 🌐 Website: [https://labteve.ufca.edu.br/](https://labteve.ufca.edu.br/)
-- 📧 Email: labteve@ufca.edu.br
-- 📍 Endereço: Universidade Federal do Cariri, Juazeiro do Norte - CE
-
-**Projeto INR Prediction**
-- 📊 GitHub: [https://github.com/LabTEVE/inr-prediction](https://github.com/LabTEVE/inr-prediction)
-- 📝 Issues: [https://github.com/LabTEVE/inr-prediction/issues](https://github.com/LabTEVE/inr-prediction/issues)
-
----
-
-## 🙏 Agradecimentos
-
-- 🏛️ **UFCA** - Universidade Federal do Cariri
-- 🔬 **LabTEVE** - Pelo suporte e infraestrutura
-- 🏥 **Hospitais parceiros** - Pelos dados clínicos
-- 👨‍⚕️ **Profissionais de saúde** - Pelas orientações clínicas
-- 💻 **Comunidade Open Source** - Pelas ferramentas utilizadas
-
----
-
 ## ⚠️ Disclaimer
 
-**IMPORTANTE**: Este sistema é uma **ferramenta de apoio à decisão clínica** e **NÃO substitui** o julgamento profissional de médicos e farmacêuticos. As recomendações geradas devem sempre ser:
+**IMPORTANTE**: Este sistema é uma **ferramenta de apoio à decisão clínica** e **NÃO substitui** o julgamento de médicos e farmacêuticos. As predições geradas devem sempre ser:
 
 1. ✅ Avaliadas por profissional de saúde qualificado
-2. ✅ Consideradas no contexto clínico completo do paciente
-3. ✅ Ajustadas conforme necessário baseado em fatores individuais
-4. ✅ Monitoradas continuamente com exames laboratoriais
+2. ✅ Consideradas no contexto clínico completo e individual do paciente
+3. ✅ Ajustadas conforme fatores não capturados pelo modelo (comorbidades, medicações, dieta)
+4. ✅ Acompanhadas de monitoramento laboratorial contínuo (INR)
 
 O uso deste sistema é de **responsabilidade exclusiva** dos profissionais de saúde que o utilizam.
 
@@ -821,11 +747,8 @@ O uso deste sistema é de **responsabilidade exclusiva** dos profissionais de sa
 
 <div align="center">
 
-**Desenvolvido com ❤️ pelo LabTEVE - UFCA**
+**Desenvolvido com ❤️ por [Laboratório] — [Universidade]**
 
-[![UFCA](https://img.shields.io/badge/UFCA-Universidade%20Federal%20do%20Cariri-green)](https://www.ufca.edu.br/)
-[![LabTEVE](https://img.shields.io/badge/LabTEVE-Pesquisa%20e%20Inovação-blue)](https://labteve.ufca.edu.br/)
-
-[⬆ Voltar ao topo](#-predição-de-inr-para-dosagem-de-varfarina-com-machine-learning)
+[⬆ Voltar ao topo](#-predição-e-prescrição-de-dosagem-de-warfarina-com-machine-learning)
 
 </div>
