@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact bytes verified by the frozen evaluation protocol.
+/docs/protocolo_avaliacao_final.json -text whitespace=cr-at-eol
+/results/auditoria_final/manifesto_artefatos.json -text whitespace=cr-at-eol
+/results/avaliacao_final/manifest.json -text whitespace=cr-at-eol
+/models/*/*/oficial/*.json -text whitespace=cr-at-eol

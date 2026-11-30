@@ -1,0 +1,45 @@
+# Dados privados e formatos tabulares
+data/
+/datasets/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.jsonl
+
+# Resultados contendo registros
+/results/avaliacao_final/*.csv
+
+# Pacotes RandomForest com previsões out-of-bag por registro de treino
+/models/randomforest/df_base_clean/oficial/model.pkl
+/models/randomforest/df_base_incremented/oficial/model.pkl
+
+# Saídas de EDA com registros individuais ou pontos não agregados
+/plots/eda/*
+!/plots/eda/ajuste_dose_por_faixa_boxplots.png
+!/plots/eda/correlacoes_clean.png
+!/plots/eda/correlacoes_historico_alvos.png
+!/plots/eda/correlacoes_incremented.png
+!/plots/eda/direcao_ajuste_por_faixa_inr.png
+!/plots/eda/distribuicao_dose_ajuste_passos.png
+
+# Apresentações com exemplos individuais e documentos internos de planejamento
+/docs/apresentacao/*.pdf
+/docs/planejamento_dashboard_interativo.md
+/docs/planejamento_treinamento_modelos.md
+
+# Ambientes e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ferramentas e temporários
+.dashboard-fixture-*/
+.avaliacao-fixture-*/
+*.tmp
+*.temp
