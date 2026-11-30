@@ -1,0 +1,96 @@
+{
+  "modelo": "lightgbm",
+  "estimador": "LGBMRegressor",
+  "dataset": "df_base_clean",
+  "target": "dose_prescrita",
+  "features": [
+    "dose_atual",
+    "inr",
+    "inr_min",
+    "inr_max",
+    "inr_medio_alvo",
+    "inr_medio_erro"
+  ],
+  "seed": 42,
+  "split_id": "346a2f007fb168cb3712671818d8b480506161d13e38cce5be47a54a5717633a",
+  "sha256_treino": "e54f4f95f45fe3db6d8fafd9810351ba57150483b17fba967c664aa19257e508",
+  "n_splits": 5,
+  "n_registros_treino": 5874,
+  "modo": "oficial",
+  "n_trials_limite": 150,
+  "timeout_segundos": 3600,
+  "trials_por_estado": {
+    "COMPLETE": 111,
+    "PRUNED": 39,
+    "FAIL": 0
+  },
+  "melhor_trial": 43,
+  "mae_cv_medio": 1.11479725216741,
+  "mae_cv_std": 0.14017287234124542,
+  "objective_penalizado": 1.1288145394015348,
+  "peso_penalidade": 0.1,
+  "objective_direcao": "minimize",
+  "versoes": {
+    "python": "3.14.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "optuna": "4.9.0",
+    "openpyxl": "3.1.5",
+    "joblib": "1.6.0",
+    "ipykernel": "7.4.0",
+    "lightgbm": "4.7.0"
+  },
+  "tempo_tuning_segundos": 1800.028016700002,
+  "tempo_fit_final_segundos": 1.2028100000025006,
+  "timestamp": "2026-11-28T07:36:05.221147+00:00",
+  "avisos_convergencia_fit_final": [],
+  "diagnosticos_treino": {
+    "ajuste_em_todo_treino": {
+      "mae": 0.9477277218485413,
+      "rmse": 1.8259175074354455,
+      "r2": 0.9875210134536503
+    }
+  },
+  "hiperparametros": {
+    "max_depth": 4,
+    "leaf_ratio": 0.9371468632962882,
+    "n_estimators": 600,
+    "learning_rate": 0.024154532516785714,
+    "min_child_samples": 8,
+    "subsample": 0.8945888055157916,
+    "colsample_bytree": 0.9693617027282049,
+    "reg_alpha": 0.003394190514046113,
+    "reg_lambda": 1.035471169576968e-06,
+    "min_split_gain": 0.17059094101698075
+  },
+  "parametros_derivados": {
+    "num_leaves": 15
+  },
+  "fixos_cv": {
+    "boosting_type": "gbdt",
+    "objective": "regression",
+    "metric": "l1",
+    "subsample_freq": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "fixos_fit_final": {
+    "boosting_type": "gbdt",
+    "objective": "regression",
+    "metric": "l1",
+    "subsample_freq": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  }
+}

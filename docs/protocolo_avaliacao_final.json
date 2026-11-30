@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "round_id": "d8bf4affff4ba0ea67c40e212a1afe9f3cf8390dd8c05858f35f69f5dda835ff",
+  "split_id": "346a2f007fb168cb3712671818d8b480506161d13e38cce5be47a54a5717633a",
+  "manifesto_auditoria_sha256": "1134c2c445011f2253700b81069940fa135d75add355b2cc5d24d1be63dc8697",
+  "target": "dose_prescrita",
+  "unidade": "mg no período semanal registrado",
+  "seed": 42,
+  "n_bootstrap": 10000,
+  "bootstrap_level": "paciente",
+  "confidence_level": 0.95,
+  "bootstrap": {
+    "gerador": "PCG64",
+    "stream_por_escopo": {"clean_completa": 0, "incremented_completa": 1, "pareado": 2},
+    "reamostragem": "P pacientes com reposição e todas as consultas do paciente a cada sorteio",
+    "sorteios_compartilhados": true,
+    "estimando": "MAE por consulta",
+    "metodo": "percentil_linear",
+    "ajuste_multiplicidade": false
+  },
+  "metrica_principal": "MAE",
+  "metricas_complementares": [
+    "RMSE", "R²", "mediana_erro_absoluto", "P90_erro_absoluto", "P95_erro_absoluto",
+    "bias", "pct_subestimacao", "pct_superestimacao", "pct_igualdade", "pct_erro_absoluto_le_1_25"
+  ],
+  "quantis_erro": {"mediana": 0.5, "p90": 0.9, "p95": 0.95, "metodo": "linear"},
+  "regra_r2": "1 - soma(residuo²) / soma((real - média(real))²), nulo se N < 2 ou alvo constante",
+  "regra_residuo": "predito - real",
+  "regra_bias": "média(predito - real)",
+  "regra_percentuais_sinal": "100 × contagem do sinal exato do resíduo / total de consultas",
+  "tolerancia_1_25": {"mg": 1.25, "operador": "<=", "denominador": "todas as consultas"},
+  "predicao_oficial": "contínua, sem clipping ou arredondamento",
+  "baseline": {"modelo": "baseline_dose_atual", "predito": "dose_atual", "rotulo": "Baseline — dose atual"},
+  "escopos": {
+    "clean_completa": {"datasets": ["df_base_clean"], "registros": 1471, "pacientes": 100},
+    "incremented_completa": {"datasets": ["df_base_incremented"], "registros": 1119, "pacientes": 73},
+    "pareado": {"datasets": ["df_base_clean", "df_base_incremented"], "registros": 1119, "pacientes": 73}
+  },
+  "modelos": ["elasticnet", "randomforest", "lightgbm", "xgboost"],
+  "datasets": {
+    "df_base_clean": {
+      "holdout": "data/split_data_training/df_base_clean/test.xlsx",
+      "features": ["dose_atual", "inr", "inr_min", "inr_max", "inr_medio_alvo", "inr_medio_erro"]
+    },
+    "df_base_incremented": {
+      "holdout": "data/split_data_training/df_base_incremented/test.xlsx",
+      "features": [
+        "dose_atual", "inr", "inr_min", "inr_max", "inr_medio_alvo", "inr_medio_erro",
+        "month", "inr_lag_1", "inr_lag_2", "inr_lag_3", "inr_lag_4",
+        "inr_roll_window_2", "inr_roll_window_4", "dose_atual_lag_1", "dose_atual_lag_2",
+        "dose_atual_roll_window_2"
+      ]
+    }
+  },
+  "comparacoes_pareadas": {
+    "chave": "record_id",
+    "identidade_exata": ["paciente", "test_data", "fonte_dados", "dose_prescrita", "dose_atual"],
+    "demais_features_comuns": {"rtol": 1e-12, "atol": 1e-12},
+    "delta_variantes": "incremented - clean",
+    "delta_baseline": "modelo - baseline",
+    "delta_algoritmos": "A - B na ordem de modelos deste protocolo",
+    "bootstrap": ["MAE", "modelo_vs_baseline", "algoritmo_vs_algoritmo", "incremented_vs_clean"]
+  },
+  "regras_INR": {
+    "abaixo": "inr < inr_min",
+    "dentro": "inr_min <= inr <= inr_max",
+    "acima": "inr > inr_max"
+  },
+  "regras_dose": {
+    "coluna": "dose_prescrita",
+    "fonte": "data/split_data_training/df_base_clean/train.xlsx",
+    "aba": "dados",
+    "n_registros_fonte": 5874,
+    "sha256_treino_canonico": "e54f4f95f45fe3db6d8fafd9810351ba57150483b17fba967c664aa19257e508",
+    "sha256_treino_arquivo": "e9669d20e1ef49cc9ed25c16e03be88eedad2d1839cd9208549d506e3e12af86",
+    "quantis": [0.3333333333333333, 0.6666666666666666],
+    "metodo_quantil": "linear",
+    "q1": 30.0,
+    "q2": 45.0,
+    "faixas": {"baixa": "dose <= q1", "media": "q1 < dose <= q2", "alta": "dose > q2"},
+    "cortes_iguais": "Fundir o intervalo de largura zero, mantendo baixa e alta"
+  },
+  "ambiente_execucao": {
+    "python": "3.14.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1"
+  }
+}

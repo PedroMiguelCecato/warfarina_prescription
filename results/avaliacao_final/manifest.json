@@ -1,0 +1,1365 @@
+{
+  "round_id": "d8bf4affff4ba0ea67c40e212a1afe9f3cf8390dd8c05858f35f69f5dda835ff",
+  "split_id": "346a2f007fb168cb3712671818d8b480506161d13e38cce5be47a54a5717633a",
+  "manifesto_auditoria_sha256": "1134c2c445011f2253700b81069940fa135d75add355b2cc5d24d1be63dc8697",
+  "protocolo_sha256": "29590d766dee77828008c2d30ee69e51f9bc945fd3f18ea1b6a068326f081729",
+  "timestamp_auditoria": "2026-11-28T22:40:11.211641+00:00",
+  "schema_version": 1,
+  "status": "AVALIACAO_FINAL_CONCLUIDA",
+  "timestamp_utc": "2026-11-29T02:45:56.785428+00:00",
+  "ambiente": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.4",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.1",
+    "python": "3.14.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1"
+  },
+  "protocolo": {
+    "schema_version": 1,
+    "round_id": "d8bf4affff4ba0ea67c40e212a1afe9f3cf8390dd8c05858f35f69f5dda835ff",
+    "split_id": "346a2f007fb168cb3712671818d8b480506161d13e38cce5be47a54a5717633a",
+    "manifesto_auditoria_sha256": "1134c2c445011f2253700b81069940fa135d75add355b2cc5d24d1be63dc8697",
+    "target": "dose_prescrita",
+    "unidade": "mg no período semanal registrado",
+    "seed": 42,
+    "n_bootstrap": 10000,
+    "bootstrap_level": "paciente",
+    "confidence_level": 0.95,
+    "bootstrap": {
+      "gerador": "PCG64",
+      "stream_por_escopo": {
+        "clean_completa": 0,
+        "incremented_completa": 1,
+        "pareado": 2
+      },
+      "reamostragem": "P pacientes com reposição e todas as consultas do paciente a cada sorteio",
+      "sorteios_compartilhados": true,
+      "estimando": "MAE por consulta",
+      "metodo": "percentil_linear",
+      "ajuste_multiplicidade": false
+    },
+    "metrica_principal": "MAE",
+    "metricas_complementares": [
+      "RMSE",
+      "R²",
+      "mediana_erro_absoluto",
+      "P90_erro_absoluto",
+      "P95_erro_absoluto",
+      "bias",
+      "pct_subestimacao",
+      "pct_superestimacao",
+      "pct_igualdade",
+      "pct_erro_absoluto_le_1_25"
+    ],
+    "quantis_erro": {
+      "mediana": 0.5,
+      "p90": 0.9,
+      "p95": 0.95,
+      "metodo": "linear"
+    },
+    "regra_r2": "1 - soma(residuo²) / soma((real - média(real))²), nulo se N < 2 ou alvo constante",
+    "regra_residuo": "predito - real",
+    "regra_bias": "média(predito - real)",
+    "regra_percentuais_sinal": "100 × contagem do sinal exato do resíduo / total de consultas",
+    "tolerancia_1_25": {
+      "mg": 1.25,
+      "operador": "<=",
+      "denominador": "todas as consultas"
+    },
+    "predicao_oficial": "contínua, sem clipping ou arredondamento",
+    "baseline": {
+      "modelo": "baseline_dose_atual",
+      "predito": "dose_atual",
+      "rotulo": "Baseline — dose atual"
+    },
+    "escopos": {
+      "clean_completa": {
+        "datasets": [
+          "df_base_clean"
+        ],
+        "registros": 1471,
+        "pacientes": 100
+      },
+      "incremented_completa": {
+        "datasets": [
+          "df_base_incremented"
+        ],
+        "registros": 1119,
+        "pacientes": 73
+      },
+      "pareado": {
+        "datasets": [
+          "df_base_clean",
+          "df_base_incremented"
+        ],
+        "registros": 1119,
+        "pacientes": 73
+      }
+    },
+    "modelos": [
+      "elasticnet",
+      "randomforest",
+      "lightgbm",
+      "xgboost"
+    ],
+    "datasets": {
+      "df_base_clean": {
+        "holdout": "data/split_data_training/df_base_clean/test.xlsx",
+        "features": [
+          "dose_atual",
+          "inr",
+          "inr_min",
+          "inr_max",
+          "inr_medio_alvo",
+          "inr_medio_erro"
+        ]
+      },
+      "df_base_incremented": {
+        "holdout": "data/split_data_training/df_base_incremented/test.xlsx",
+        "features": [
+          "dose_atual",
+          "inr",
+          "inr_min",
+          "inr_max",
+          "inr_medio_alvo",
+          "inr_medio_erro",
+          "month",
+          "inr_lag_1",
+          "inr_lag_2",
+          "inr_lag_3",
+          "inr_lag_4",
+          "inr_roll_window_2",
+          "inr_roll_window_4",
+          "dose_atual_lag_1",
+          "dose_atual_lag_2",
+          "dose_atual_roll_window_2"
+        ]
+      }
+    },
+    "comparacoes_pareadas": {
+      "chave": "record_id",
+      "identidade_exata": [
+        "paciente",
+        "test_data",
+        "fonte_dados",
+        "dose_prescrita",
+        "dose_atual"
+      ],
+      "demais_features_comuns": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      },
+      "delta_variantes": "incremented - clean",
+      "delta_baseline": "modelo - baseline",
+      "delta_algoritmos": "A - B na ordem de modelos deste protocolo",
+      "bootstrap": [
+        "MAE",
+        "modelo_vs_baseline",
+        "algoritmo_vs_algoritmo",
+        "incremented_vs_clean"
+      ]
+    },
+    "regras_INR": {
+      "abaixo": "inr < inr_min",
+      "dentro": "inr_min <= inr <= inr_max",
+      "acima": "inr > inr_max"
+    },
+    "regras_dose": {
+      "coluna": "dose_prescrita",
+      "fonte": "data/split_data_training/df_base_clean/train.xlsx",
+      "aba": "dados",
+      "n_registros_fonte": 5874,
+      "sha256_treino_canonico": "e54f4f95f45fe3db6d8fafd9810351ba57150483b17fba967c664aa19257e508",
+      "sha256_treino_arquivo": "e9669d20e1ef49cc9ed25c16e03be88eedad2d1839cd9208549d506e3e12af86",
+      "quantis": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metodo_quantil": "linear",
+      "q1": 30.0,
+      "q2": 45.0,
+      "faixas": {
+        "baixa": "dose <= q1",
+        "media": "q1 < dose <= q2",
+        "alta": "dose > q2"
+      },
+      "cortes_iguais": "Fundir o intervalo de largura zero, mantendo baixa e alta"
+    },
+    "ambiente_execucao": {
+      "python": "3.14.5",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "openpyxl": "3.1.5",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1"
+    }
+  },
+  "rotulos_modelos": {
+    "elasticnet": "ElasticNet",
+    "randomforest": "RandomForest",
+    "lightgbm": "LightGBM",
+    "xgboost": "XGBoost",
+    "baseline_dose_atual": "Baseline — dose atual"
+  },
+  "artefatos_fonte": [
+    {
+      "caminho": "data/split_data_training/configuracao_split.json",
+      "sha256": "d97d542e195d2ecd0d1f8a709a5d0081c46341d80c9afcd061b4dd135f5807d0",
+      "tamanho_bytes": 8913,
+      "modelo": null,
+      "dataset": null
+    },
+    {
+      "caminho": "data/split_data_training/df_base_clean/test.xlsx",
+      "sha256": "66f1429cadd3e73b06c2a3b1c06d45ae963ae7ee7cae09af9d5989d43a95cc99",
+      "tamanho_bytes": 91883,
+      "modelo": null,
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "data/split_data_training/df_base_clean/train.xlsx",
+      "sha256": "e9669d20e1ef49cc9ed25c16e03be88eedad2d1839cd9208549d506e3e12af86",
+      "tamanho_bytes": 351481,
+      "modelo": null,
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "data/split_data_training/df_base_incremented/test.xlsx",
+      "sha256": "ed21b915136f260c2c3aa9be812ac3caeb93589109bd0670f2ab951f2052eb68",
+      "tamanho_bytes": 129752,
+      "modelo": null,
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "data/split_data_training/df_base_incremented/train.xlsx",
+      "sha256": "223da333ee289ef79ed1f2009f965066f60cf007167810d3aaba3b484b0d1ea4",
+      "tamanho_bytes": 505970,
+      "modelo": null,
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "data/split_data_training/manifesto_pacientes.csv",
+      "sha256": "ce7c872941e6da3866e1916f92d9c10c8e8dc33b378ddf4152063079bfdf90eb",
+      "tamanho_bytes": 14061,
+      "modelo": null,
+      "dataset": null
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/cv_metrics.csv",
+      "sha256": "649a2d76834529d57ac5fe80af7e7d1a311234b21047e9749555ce2ce25b9537",
+      "tamanho_bytes": 950,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/cv_predictions.csv",
+      "sha256": "025367b9d37023e05043a53b8c9dd0017d57a39076bd7e87c1ea353613c479c4",
+      "tamanho_bytes": 201904,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/metadata.json",
+      "sha256": "597e670c4dfa7f8ea6babd75fb710dca954c2734a18569a9d36b24372fbe3278",
+      "tamanho_bytes": 1847,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/model.pkl",
+      "sha256": "f371655cc49dc70550f88e3a50d17bede47bf60910d31ca41dc808893cd1986f",
+      "tamanho_bytes": 1043,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/params.json",
+      "sha256": "4591a1ded922e2d8a4cdee6dfa87a0f7af7dab3f9807f50de74b897e90a0b953",
+      "tamanho_bytes": 322,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_clean/oficial/trials.csv",
+      "sha256": "473990f27cdff6864a9104b5e16f1f3551cc5367aafd0c6927d7a3b745a2e336",
+      "tamanho_bytes": 12898,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/cv_metrics.csv",
+      "sha256": "f3fe8e763bed6abc9b7c46bb3114e225d50bee09366387d3e905add5e0432770",
+      "tamanho_bytes": 952,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/cv_predictions.csv",
+      "sha256": "2b2fb8c0be8baef0ba1fc2eaf9b5534953fe35d634e4c837407f2698c22c27dc",
+      "tamanho_bytes": 153739,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/metadata.json",
+      "sha256": "41b7a26eb26ea5bfc6cf26116a10040b3760c6cf734fb960b4288e2bb7e82c23",
+      "tamanho_bytes": 2079,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/model.pkl",
+      "sha256": "aa3ed036ecb6329aff8b401d879049c18232393d44b722dadbec8214db0e7050",
+      "tamanho_bytes": 1377,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/params.json",
+      "sha256": "83eee6265ad6c7065a087b8f4ed543f35093d0704350708d08d0e3f4a416a07b",
+      "tamanho_bytes": 323,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/elasticnet/df_base_incremented/oficial/trials.csv",
+      "sha256": "4bd1601033918e8213d8d8ee5201761b81b5b3ac61b9d3e2a53c2ad04b2f0d98",
+      "tamanho_bytes": 12892,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/cv_metrics.csv",
+      "sha256": "a81e8285541a3a6dedf81bf5befc556af7e95070f9796ab95381ce24475bff11",
+      "tamanho_bytes": 952,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/cv_predictions.csv",
+      "sha256": "7fd3a7b43552b012c40b4085d2e899746e368358f727595655e44cae03315e0e",
+      "tamanho_bytes": 201955,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/metadata.json",
+      "sha256": "b81a8363a0e9378afa8eddc03a8cd2d9f91ade85ade69fadfb3d809acac3bf18",
+      "tamanho_bytes": 2565,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/model.pkl",
+      "sha256": "aefcfd59a147351d80c99c6f5845d25dc1a6265836b5b0411b202d55f4347d74",
+      "tamanho_bytes": 194990,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/params.json",
+      "sha256": "66399240760574a8fc3e5308a639eff168fe60e7fc6ac0c2e40767e76d54f882",
+      "tamanho_bytes": 1038,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_clean/oficial/trials.csv",
+      "sha256": "8889c85af37e87669293f8a9a847630966949f0414326ebb4568321eb1a4a6c8",
+      "tamanho_bytes": 62328,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/cv_metrics.csv",
+      "sha256": "12fc9278ee0df56c337bc890f2cb71db2f0d0b147a074ba9304ba4b76326d58f",
+      "tamanho_bytes": 953,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/cv_predictions.csv",
+      "sha256": "cda6747cadf816cb609cac9aff91500a7223a8c07a5f91b8a541eb837e994408",
+      "tamanho_bytes": 153738,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/metadata.json",
+      "sha256": "9529147d9b0390b844f4ddeb2128918557c91ec8e17190d0550f3d97a8e1bbd7",
+      "tamanho_bytes": 2802,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/model.pkl",
+      "sha256": "b07735dc87814cd8f71f188118e892e4fb39cb076947d657f4ed892f14bff842",
+      "tamanho_bytes": 1490492,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/params.json",
+      "sha256": "5a407fd4c066952428cb683286942aa7ddec90175ca392ad8a21faa86c693e05",
+      "tamanho_bytes": 1043,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/lightgbm/df_base_incremented/oficial/trials.csv",
+      "sha256": "bd6735e8afa44aee02e9844023f5af8d7c967d4d7920f1b993af40453d5f99b1",
+      "tamanho_bytes": 60204,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/cv_metrics.csv",
+      "sha256": "b9bd112fb875862c86f7912a1153191c29a4b5aa51957c14b3c651810b883841",
+      "tamanho_bytes": 953,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/cv_predictions.csv",
+      "sha256": "5e7e68bb091ce09701c0ec8cf2b18b99a446b61661cbbbed9dd48a316352842c",
+      "tamanho_bytes": 201936,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/metadata.json",
+      "sha256": "282876e0436b500ab2cf993b8d66a1133d39f89c67b551fbb396ef3ca20b94fb",
+      "tamanho_bytes": 2237,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/model.pkl",
+      "sha256": "d5139d914f412606d68a9c911e51292e4d02799ed5e51af3fa0f8c9476b4b368",
+      "tamanho_bytes": 13441410,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/params.json",
+      "sha256": "e488483ced06231ea82b4c58afa90573cfcc564da609ba5bcab2fbfa516fbb51",
+      "tamanho_bytes": 594,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_clean/oficial/trials.csv",
+      "sha256": "c0e087015ab19f463797a40aa92f321e0fb2641c99e1ed7ab2650d63aeb35bde",
+      "tamanho_bytes": 44601,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/cv_metrics.csv",
+      "sha256": "e3244a21d582e6308277929ea50ebaf013bd89a4c287eeca9989763ff3ec3326",
+      "tamanho_bytes": 949,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/cv_predictions.csv",
+      "sha256": "fbcef963d84ac855f450fd2bae90c06bf706b90baf2d8755adc7c335ab6b5859",
+      "tamanho_bytes": 153788,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/metadata.json",
+      "sha256": "688ab9cc735e3182c30217c910d431b7b8f6181628aa91c4e82686a00c168b34",
+      "tamanho_bytes": 2468,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/model.pkl",
+      "sha256": "760c990796c997c8a33a7220a62610daf2a7794cc3b0e74e15b1083091cf7f2c",
+      "tamanho_bytes": 16919395,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/params.json",
+      "sha256": "25748177494f257cf263e0d147cbdbf4a7f9d9294ec5b01474f04d13edae0d60",
+      "tamanho_bytes": 592,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/randomforest/df_base_incremented/oficial/trials.csv",
+      "sha256": "f195195d2616cbaf9c7f708acab74af913f91bbdb120831db81b7f4ef23781b2",
+      "tamanho_bytes": 44749,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/cv_metrics.csv",
+      "sha256": "cd22837a586214ddd92d1130d496dcf4fe598225b993561f460003e95ef801b5",
+      "tamanho_bytes": 946,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/cv_predictions.csv",
+      "sha256": "3b976214104b48d1c1022c67a889810b0251243754d77a1599072c8d68403813",
+      "tamanho_bytes": 150779,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/metadata.json",
+      "sha256": "49d5447d656b3856c28bd5d7596389730bc751fca9c06c14a2f28067c7d224a9",
+      "tamanho_bytes": 2305,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/model.pkl",
+      "sha256": "19b55e8a328216e0d161f372d6966964c3630218f1873a4293349b9ec5eebc2f",
+      "tamanho_bytes": 144622,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/params.json",
+      "sha256": "fbd1104545fdddb03d091c469c4e371f00260112dee84358c916e286c23c3494",
+      "tamanho_bytes": 779,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_clean/oficial/trials.csv",
+      "sha256": "22b678775f269f251502f9ccd79f0b52feef9ddae5efe00363887abac6c744f0",
+      "tamanho_bytes": 55715,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/cv_metrics.csv",
+      "sha256": "ea7da72713c0eb6741c360133ba2de59aef114a8af6a2326b97c5c1f50f66578",
+      "tamanho_bytes": 960,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/cv_predictions.csv",
+      "sha256": "8bd0b64a9623be9c60d36fe4bf8117b8eb57705748be54313a620707d1d3f938",
+      "tamanho_bytes": 114722,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/metadata.json",
+      "sha256": "ca40a62ca2ce8f0af16893b86035c9c7574ccf67f56b9742df4d4a44a66a2f85",
+      "tamanho_bytes": 2539,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/model.pkl",
+      "sha256": "5c00f4b3d735b06860b9e3bae0cc03b06a335fa90889573a37a819eaea4ae9bc",
+      "tamanho_bytes": 2638381,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/params.json",
+      "sha256": "1e1e95822b6dcfad62a1245d60673f00739fd5b77c67c2b464ae26dda2719ab4",
+      "tamanho_bytes": 784,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "models/xgboost/df_base_incremented/oficial/trials.csv",
+      "sha256": "65cb8d5fb4a38fbd9caa03ccab5e4e22fec2cc310bab254b5ac062986bee1862",
+      "tamanho_bytes": 53905,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_clean/oficial/coeficientes.png",
+      "sha256": "4ff9b3e4b872ea6bbd15c443fa46f1517f336a9be88a43ae08ba319b3a6a3f1b",
+      "tamanho_bytes": 53944,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_clean/oficial/metricas_cv.png",
+      "sha256": "c69e417096b3381bd4ab54a36657d9700189d3648882543e82d7efd6ea3743fb",
+      "tamanho_bytes": 202559,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_clean/oficial/optuna_hiperparametros.png",
+      "sha256": "a77fe3a232e1f123a081bfb0d190d27e73ff787b8397b2c3d7b45ff8d23d7f75",
+      "tamanho_bytes": 122879,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_clean/oficial/optuna_historico.png",
+      "sha256": "9cade4b68ac01349b47266b52aee053b3a251179633818ba65663252be2b89d2",
+      "tamanho_bytes": 145085,
+      "modelo": "elasticnet",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_incremented/oficial/coeficientes.png",
+      "sha256": "b4f8880b7e891ecd4704e94c9841bdfaa8f588d9d5ffaa050f4e9152b7710b2d",
+      "tamanho_bytes": 101526,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_incremented/oficial/metricas_cv.png",
+      "sha256": "2689edd9701e7bc701e12300981899232e312ed6d7d1b095a743aa551b1ec857",
+      "tamanho_bytes": 210932,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_incremented/oficial/optuna_hiperparametros.png",
+      "sha256": "90f225c309631e39c1c2831e757de1882b9741bda0601e9897257166326300b7",
+      "tamanho_bytes": 132985,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/elasticnet/df_base_incremented/oficial/optuna_historico.png",
+      "sha256": "f5548bfdd805ecf73263121d97d155ba9e8f61d03f8b40624670cc937f91621c",
+      "tamanho_bytes": 162082,
+      "modelo": "elasticnet",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_clean/oficial/curva_boosting_cv.png",
+      "sha256": "96c62159a66206a019cfccdc7fca3d61f45041349d5064c086df34222da2f08f",
+      "tamanho_bytes": 118996,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_clean/oficial/importancia_features.png",
+      "sha256": "baf40f8d984d519512cb69854956f2993cd6ee91da9845a35099df1cf5d504bd",
+      "tamanho_bytes": 49412,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_clean/oficial/metricas_cv.png",
+      "sha256": "d9dc2b6dfe85e9804730389dc5c6f6e7e5cba272dd9b352f440366b899f27d1b",
+      "tamanho_bytes": 185895,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_clean/oficial/optuna_hiperparametros.png",
+      "sha256": "30be6db6e5a86d78ec73c4f615b0a5c36a202c6ddcc3d93f6f94da66509d2088",
+      "tamanho_bytes": 251487,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_clean/oficial/optuna_historico.png",
+      "sha256": "76eb5f13df6d239abef91e0c82e6181b39b596d9faa15df72ee10997e608914c",
+      "tamanho_bytes": 301049,
+      "modelo": "lightgbm",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_incremented/oficial/curva_boosting_cv.png",
+      "sha256": "815f70b1cf9bb1c4f0e314a97f2c2ddc731f7704012a20f39e9c5460d796cb14",
+      "tamanho_bytes": 102879,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_incremented/oficial/importancia_features.png",
+      "sha256": "21b59bda3efd75a5a65eefe357fe3b5c6ec8f95c8610070a7abee8b93e56740b",
+      "tamanho_bytes": 101173,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_incremented/oficial/metricas_cv.png",
+      "sha256": "e85a0589110a037016f40f039841e67fe54c0f9f1927c260d039701556158eb1",
+      "tamanho_bytes": 157695,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_incremented/oficial/optuna_hiperparametros.png",
+      "sha256": "6c1d5ce702ad4a63a57dbfbd195ad9748cb63626dd9e2173dd94423707c84cae",
+      "tamanho_bytes": 251998,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/lightgbm/df_base_incremented/oficial/optuna_historico.png",
+      "sha256": "ad9871ab0d7c11dd996adebec1ea36bca7b86e9711dba0ef1462ed239cc2717a",
+      "tamanho_bytes": 280015,
+      "modelo": "lightgbm",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_clean/oficial/importancia_features.png",
+      "sha256": "a30ccfc62b8e885052c20d9aac1562ce9f65475c6b861ba1e8ce0db8a83c3717",
+      "tamanho_bytes": 53726,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_clean/oficial/metricas_cv.png",
+      "sha256": "b34b9209aa8295d40aa003bc8d1166587a0bba2fee826b1dc0b208c735df33ed",
+      "tamanho_bytes": 171180,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_clean/oficial/optuna_hiperparametros.png",
+      "sha256": "2d31fd55a0a1895da7947155ce7b357d922ccb43ea2c203cfcd5c4505a33881d",
+      "tamanho_bytes": 159557,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_clean/oficial/optuna_historico.png",
+      "sha256": "6c75dda67a768d9c68bae788fae3d18078d0934ca4639694b65d72397cf47680",
+      "tamanho_bytes": 180480,
+      "modelo": "randomforest",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_incremented/oficial/importancia_features.png",
+      "sha256": "834a42243305156ccf6bbe13570dd75c73059fcae4a78e970d66e092ce263a65",
+      "tamanho_bytes": 103701,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_incremented/oficial/metricas_cv.png",
+      "sha256": "955078fcd0c290fcb6dea9c364f6fc6bae58218e2ed80b6e0d45a45ec3f1de76",
+      "tamanho_bytes": 170211,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_incremented/oficial/optuna_hiperparametros.png",
+      "sha256": "2e4d64c58f4a3f1e9fc2d3843e5d1628d3c9b1fd17a22eed957d29a91e6fc710",
+      "tamanho_bytes": 174945,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/randomforest/df_base_incremented/oficial/optuna_historico.png",
+      "sha256": "584b24827a679639ed14d5dbd03c00b6e30c7f9ca3d71983ee91e34664f8fa89",
+      "tamanho_bytes": 217086,
+      "modelo": "randomforest",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_clean/oficial/curva_boosting_cv.png",
+      "sha256": "0e6f2c3f88e48340ca72ae95e6910ce77f89e20cad597c99f4b0fdbe7bc36e38",
+      "tamanho_bytes": 108036,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_clean/oficial/importancia_features.png",
+      "sha256": "f3e1acd931a465751ddc54dc7f446a9fa9bb9c53af388e4eebaa4053f9c20bc9",
+      "tamanho_bytes": 50906,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_clean/oficial/metricas_cv.png",
+      "sha256": "2766383e77f9360ea157819509a2106de8d515cceba48b958c36f1d3b9e1428b",
+      "tamanho_bytes": 184602,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_clean/oficial/optuna_hiperparametros.png",
+      "sha256": "95be9b609422bd12afcf827bb3ea459b738aad951abe3ac66c034d1e74fd2a6d",
+      "tamanho_bytes": 217563,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_clean/oficial/optuna_historico.png",
+      "sha256": "2bc9e9dbf390fcbea48d242f27709e3a91daae334b18ae5d283e3553c5ade5fa",
+      "tamanho_bytes": 251099,
+      "modelo": "xgboost",
+      "dataset": "df_base_clean"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_incremented/oficial/curva_boosting_cv.png",
+      "sha256": "79a7314a6065ac97725090fe09f8a818ef29fc952cca0e99d353d80d4fa7f551",
+      "tamanho_bytes": 94390,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_incremented/oficial/importancia_features.png",
+      "sha256": "bac0108e0f52949723b01de7715bbc9153f45f5f16d89e9d3d58e7e702629fff",
+      "tamanho_bytes": 103227,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_incremented/oficial/metricas_cv.png",
+      "sha256": "f662f002751e52c79d259f761845e331d780b9fde42d07b1da1571047998c1de",
+      "tamanho_bytes": 157155,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_incremented/oficial/optuna_hiperparametros.png",
+      "sha256": "4dd2fbfadc0b623563c204d1a06aa4707c6f4e9bc2409947fd849675a5158409",
+      "tamanho_bytes": 241787,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    },
+    {
+      "caminho": "plots/training/xgboost/df_base_incremented/oficial/optuna_historico.png",
+      "sha256": "5f1c03b0cad41ed8f27eb47f9862376ba9ae83ce00262ac7088a1e56aac6758b",
+      "tamanho_bytes": 261461,
+      "modelo": "xgboost",
+      "dataset": "df_base_incremented"
+    }
+  ],
+  "arquivos": {
+    "consultas_teste_clean.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "dataset",
+        "record_id",
+        "paciente",
+        "test_data",
+        "fonte_dados",
+        "dose_prescrita",
+        "dose_atual",
+        "inr",
+        "inr_min",
+        "inr_max",
+        "inr_medio_alvo",
+        "inr_medio_erro",
+        "elegivel_pareado",
+        "faixa_inr",
+        "faixa_dose"
+      ],
+      "chave": [
+        "dataset",
+        "record_id"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "dataset": "string",
+        "record_id": "string",
+        "paciente": "string",
+        "test_data": "datetime64[ns]",
+        "fonte_dados": "string",
+        "dose_prescrita": "float64",
+        "dose_atual": "float64",
+        "inr": "float64",
+        "inr_min": "float64",
+        "inr_max": "float64",
+        "inr_medio_alvo": "float64",
+        "inr_medio_erro": "float64",
+        "elegivel_pareado": "bool",
+        "faixa_inr": "string",
+        "faixa_dose": "string"
+      },
+      "linhas": 1471,
+      "tamanho_bytes": 418896,
+      "sha256": "59897eeb8de39b003ee6a20fe16b7429167bb871668661fd0f3dd11f399c5ffc"
+    },
+    "predicoes_teste_clean.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "dataset",
+        "record_id",
+        "modelo",
+        "predito",
+        "residuo",
+        "erro_abs",
+        "dentro_1_25",
+        "tipo_comparador"
+      ],
+      "chave": [
+        "dataset",
+        "record_id",
+        "modelo"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "dataset": "string",
+        "record_id": "string",
+        "modelo": "string",
+        "predito": "float64",
+        "residuo": "float64",
+        "erro_abs": "float64",
+        "dentro_1_25": "bool",
+        "tipo_comparador": "string"
+      },
+      "linhas": 7355,
+      "tamanho_bytes": 1902954,
+      "sha256": "5e66a0085de1456138d23742579f36457a7d080c97d52c52f2016db101235b82"
+    },
+    "consultas_teste_incremented.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "dataset",
+        "record_id",
+        "paciente",
+        "test_data",
+        "fonte_dados",
+        "dose_prescrita",
+        "dose_atual",
+        "inr",
+        "inr_min",
+        "inr_max",
+        "inr_medio_alvo",
+        "inr_medio_erro",
+        "month",
+        "inr_lag_1",
+        "inr_lag_2",
+        "inr_lag_3",
+        "inr_lag_4",
+        "inr_roll_window_2",
+        "inr_roll_window_4",
+        "dose_atual_lag_1",
+        "dose_atual_lag_2",
+        "dose_atual_roll_window_2",
+        "history_count",
+        "history_latest_date",
+        "elegivel_pareado",
+        "faixa_inr",
+        "faixa_dose"
+      ],
+      "chave": [
+        "dataset",
+        "record_id"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "dataset": "string",
+        "record_id": "string",
+        "paciente": "string",
+        "test_data": "datetime64[ns]",
+        "fonte_dados": "string",
+        "dose_prescrita": "float64",
+        "dose_atual": "float64",
+        "inr": "float64",
+        "inr_min": "float64",
+        "inr_max": "float64",
+        "inr_medio_alvo": "float64",
+        "inr_medio_erro": "float64",
+        "month": "int64",
+        "inr_lag_1": "float64",
+        "inr_lag_2": "float64",
+        "inr_lag_3": "float64",
+        "inr_lag_4": "float64",
+        "inr_roll_window_2": "float64",
+        "inr_roll_window_4": "float64",
+        "dose_atual_lag_1": "float64",
+        "dose_atual_lag_2": "float64",
+        "dose_atual_roll_window_2": "float64",
+        "history_count": "int64",
+        "history_latest_date": "datetime64[ns]",
+        "elegivel_pareado": "bool",
+        "faixa_inr": "string",
+        "faixa_dose": "string"
+      },
+      "linhas": 1119,
+      "tamanho_bytes": 474884,
+      "sha256": "dcfd14a9c8ccba6e5b0f5f8ee572fe70942133cb31e30930f6fd87a8c0b1087a"
+    },
+    "predicoes_teste_incremented.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "dataset",
+        "record_id",
+        "modelo",
+        "predito",
+        "residuo",
+        "erro_abs",
+        "dentro_1_25",
+        "tipo_comparador"
+      ],
+      "chave": [
+        "dataset",
+        "record_id",
+        "modelo"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "dataset": "string",
+        "record_id": "string",
+        "modelo": "string",
+        "predito": "float64",
+        "residuo": "float64",
+        "erro_abs": "float64",
+        "dentro_1_25": "bool",
+        "tipo_comparador": "string"
+      },
+      "linhas": 5595,
+      "tamanho_bytes": 1482000,
+      "sha256": "d4a244dc4a2c982f180c3fcf8b3839f56c840fd2a5a2508fccd7d028c712d764"
+    },
+    "metricas_teste.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "dataset",
+        "modelo",
+        "n_consultas",
+        "n_pacientes",
+        "mae",
+        "rmse",
+        "r2",
+        "mediana_erro_absoluto",
+        "p90_erro_absoluto",
+        "p95_erro_absoluto",
+        "bias",
+        "pct_subestimacao",
+        "pct_superestimacao",
+        "pct_igualdade",
+        "pct_erro_absoluto_le_1_25"
+      ],
+      "chave": [
+        "escopo",
+        "dataset",
+        "modelo"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "dataset": "string",
+        "modelo": "string",
+        "n_consultas": "int64",
+        "n_pacientes": "int64",
+        "mae": "float64",
+        "rmse": "float64",
+        "r2": "float64",
+        "mediana_erro_absoluto": "float64",
+        "p90_erro_absoluto": "float64",
+        "p95_erro_absoluto": "float64",
+        "bias": "float64",
+        "pct_subestimacao": "float64",
+        "pct_superestimacao": "float64",
+        "pct_igualdade": "float64",
+        "pct_erro_absoluto_le_1_25": "float64"
+      },
+      "linhas": 20,
+      "tamanho_bytes": 8269,
+      "sha256": "f72045c462c7927fabd003460ee9c51953e52156809418af13660ddcb0622598"
+    },
+    "metricas_por_paciente.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "dataset",
+        "modelo",
+        "paciente",
+        "n_consultas",
+        "mae",
+        "rmse",
+        "bias",
+        "mediana_residuo",
+        "mediana_erro_absoluto",
+        "maior_erro_absoluto",
+        "record_id_maior_erro"
+      ],
+      "chave": [
+        "escopo",
+        "dataset",
+        "modelo",
+        "paciente"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "dataset": "string",
+        "modelo": "string",
+        "paciente": "string",
+        "n_consultas": "int64",
+        "mae": "float64",
+        "rmse": "float64",
+        "bias": "float64",
+        "mediana_residuo": "float64",
+        "mediana_erro_absoluto": "float64",
+        "maior_erro_absoluto": "float64",
+        "record_id_maior_erro": "string"
+      },
+      "linhas": 1595,
+      "tamanho_bytes": 520114,
+      "sha256": "450e706a2d069c397c49eba7aa70a35d92d1d31ac6b669bd3fd4acbef3d1df56"
+    },
+    "metricas_por_estrato.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "dataset",
+        "modelo",
+        "estrato",
+        "nivel",
+        "n_consultas",
+        "n_pacientes",
+        "mae",
+        "rmse",
+        "r2",
+        "mediana_erro_absoluto",
+        "p90_erro_absoluto",
+        "p95_erro_absoluto",
+        "bias",
+        "pct_subestimacao",
+        "pct_superestimacao",
+        "pct_igualdade",
+        "pct_erro_absoluto_le_1_25"
+      ],
+      "chave": [
+        "escopo",
+        "dataset",
+        "modelo",
+        "estrato",
+        "nivel"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "dataset": "string",
+        "modelo": "string",
+        "estrato": "string",
+        "nivel": "string",
+        "n_consultas": "int64",
+        "n_pacientes": "int64",
+        "mae": "float64",
+        "rmse": "float64",
+        "r2": "float64",
+        "mediana_erro_absoluto": "float64",
+        "p90_erro_absoluto": "float64",
+        "p95_erro_absoluto": "float64",
+        "bias": "float64",
+        "pct_subestimacao": "float64",
+        "pct_superestimacao": "float64",
+        "pct_igualdade": "float64",
+        "pct_erro_absoluto_le_1_25": "float64"
+      },
+      "linhas": 120,
+      "tamanho_bytes": 49338,
+      "sha256": "d03347a95866037cb5a02f541ad1daff6ad4dfcb2e2e1bf1c34d66a3bb1107ca"
+    },
+    "comparacao_pareada_registros.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "dataset_clean",
+        "dataset_incremented",
+        "modelo",
+        "paciente",
+        "record_id",
+        "predito_clean",
+        "erro_abs_clean",
+        "predito_incremented",
+        "erro_abs_incremented",
+        "delta_erro"
+      ],
+      "chave": [
+        "record_id",
+        "modelo"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "dataset_clean": "string",
+        "dataset_incremented": "string",
+        "modelo": "string",
+        "paciente": "string",
+        "record_id": "string",
+        "predito_clean": "float64",
+        "erro_abs_clean": "float64",
+        "predito_incremented": "float64",
+        "erro_abs_incremented": "float64",
+        "delta_erro": "float64"
+      },
+      "linhas": 5595,
+      "tamanho_bytes": 1748191,
+      "sha256": "e828e5da52bf1d62e1277780e81b7b26905f099096e4604eac980a2df2bd6ef5"
+    },
+    "comparacao_pareada_pacientes.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "dataset_clean",
+        "dataset_incremented",
+        "modelo",
+        "paciente",
+        "n_consultas",
+        "mae_clean",
+        "mae_incremented",
+        "delta_mae"
+      ],
+      "chave": [
+        "paciente",
+        "modelo"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "dataset_clean": "string",
+        "dataset_incremented": "string",
+        "modelo": "string",
+        "paciente": "string",
+        "n_consultas": "int64",
+        "mae_clean": "float64",
+        "mae_incremented": "float64",
+        "delta_mae": "float64"
+      },
+      "linhas": 365,
+      "tamanho_bytes": 101885,
+      "sha256": "2b30cf7bddbbbf2dbe810f3f96290c8bbcaf9e8243c84c9794793ba3f3c02544"
+    },
+    "bootstrap_metricas.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "escopo",
+        "estimando",
+        "dataset_a",
+        "modelo_a",
+        "dataset_b",
+        "modelo_b",
+        "estimativa_mg",
+        "ic_inf_mg",
+        "ic_sup_mg",
+        "n_consultas",
+        "n_pacientes",
+        "seed",
+        "stream",
+        "n_bootstrap",
+        "confidence_level",
+        "metodo"
+      ],
+      "chave": [
+        "escopo",
+        "estimando",
+        "dataset_a",
+        "modelo_a",
+        "dataset_b",
+        "modelo_b"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "escopo": "string",
+        "estimando": "string",
+        "dataset_a": "string",
+        "modelo_a": "string",
+        "dataset_b": "string",
+        "modelo_b": "string",
+        "estimativa_mg": "float64",
+        "ic_inf_mg": "float64",
+        "ic_sup_mg": "float64",
+        "n_consultas": "int64",
+        "n_pacientes": "int64",
+        "seed": "int64",
+        "stream": "int64",
+        "n_bootstrap": "int64",
+        "confidence_level": "float64",
+        "metodo": "string"
+      },
+      "linhas": 65,
+      "tamanho_bytes": 23467,
+      "sha256": "b6ae456c409f9c2d92df54e7890d70d754034b8c9f921a0001c2862578d6a8f1"
+    },
+    "interpretacao_modelos.csv": {
+      "colunas": [
+        "round_id",
+        "split_id",
+        "timestamp_utc",
+        "dataset",
+        "modelo",
+        "feature",
+        "posicao_feature",
+        "ranking_magnitude",
+        "criterio",
+        "unidade",
+        "valor",
+        "magnitude"
+      ],
+      "chave": [
+        "dataset",
+        "modelo",
+        "feature"
+      ],
+      "tipos": {
+        "round_id": "string",
+        "split_id": "string",
+        "timestamp_utc": "string",
+        "dataset": "string",
+        "modelo": "string",
+        "feature": "string",
+        "posicao_feature": "int64",
+        "ranking_magnitude": "int64",
+        "criterio": "string",
+        "unidade": "string",
+        "valor": "float64",
+        "magnitude": "float64"
+      },
+      "linhas": 88,
+      "tamanho_bytes": 25378,
+      "sha256": "0a12179e58bc6ea265773c51e79bc506b1e37725b12d0b806258c06a8ca563f5"
+    }
+  }
+}

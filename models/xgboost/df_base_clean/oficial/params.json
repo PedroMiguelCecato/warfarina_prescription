@@ -1,0 +1,31 @@
+{
+  "hiperparametros": {
+    "n_estimators": 1800,
+    "max_depth": 3,
+    "learning_rate": 0.017594339476747514,
+    "min_child_weight": 1,
+    "subsample": 0.9992383609428103,
+    "colsample_bytree": 0.9917245976179788,
+    "gamma": 2.5800221355235458,
+    "reg_alpha": 9.878209471924198,
+    "reg_lambda": 0.36748974778952503
+  },
+  "fixos_cv": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": 0
+  },
+  "fixos_fit_final": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": 0
+  }
+}

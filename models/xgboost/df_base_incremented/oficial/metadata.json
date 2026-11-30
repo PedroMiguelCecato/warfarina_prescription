@@ -1,0 +1,96 @@
+{
+  "modelo": "xgboost",
+  "estimador": "XGBRegressor",
+  "dataset": "df_base_incremented",
+  "target": "dose_prescrita",
+  "features": [
+    "dose_atual",
+    "inr",
+    "inr_min",
+    "inr_max",
+    "inr_medio_alvo",
+    "inr_medio_erro",
+    "month",
+    "inr_lag_1",
+    "inr_lag_2",
+    "inr_lag_3",
+    "inr_lag_4",
+    "inr_roll_window_2",
+    "inr_roll_window_4",
+    "dose_atual_lag_1",
+    "dose_atual_lag_2",
+    "dose_atual_roll_window_2"
+  ],
+  "seed": 42,
+  "split_id": "346a2f007fb168cb3712671818d8b480506161d13e38cce5be47a54a5717633a",
+  "sha256_treino": "09ad022b0643393f5dff0a16779e156667cafe03b2a3b5ef439a5d259a6dc13e",
+  "n_splits": 5,
+  "n_registros_treino": 4473,
+  "modo": "oficial",
+  "n_trials_limite": 150,
+  "timeout_segundos": 3600,
+  "trials_por_estado": {
+    "COMPLETE": 114,
+    "PRUNED": 32,
+    "FAIL": 0
+  },
+  "melhor_trial": 103,
+  "mae_cv_medio": 0.8646803570689199,
+  "mae_cv_std": 0.05541413539741534,
+  "objective_penalizado": 0.8702217706086615,
+  "peso_penalidade": 0.1,
+  "objective_direcao": "minimize",
+  "versoes": {
+    "python": "3.14.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "optuna": "4.9.0",
+    "openpyxl": "3.1.5",
+    "joblib": "1.6.0",
+    "ipykernel": "7.4.0",
+    "xgboost": "3.4.1"
+  },
+  "tempo_tuning_segundos": 3601.249573299996,
+  "tempo_fit_final_segundos": 6.114339400002791,
+  "timestamp": "2026-11-28T07:53:48.940246+00:00",
+  "avisos_convergencia_fit_final": [],
+  "diagnosticos_treino": {
+    "ajuste_em_todo_treino": {
+      "mae": 0.05964003309344329,
+      "rmse": 0.11088911215524458,
+      "r2": 0.9999546034294755
+    }
+  },
+  "hiperparametros": {
+    "n_estimators": 1800,
+    "max_depth": 9,
+    "learning_rate": 0.03056110282060228,
+    "min_child_weight": 2,
+    "subsample": 0.663113183836826,
+    "colsample_bytree": 0.9538895604296339,
+    "gamma": 0.02561013303124801,
+    "reg_alpha": 0.0004631839353004909,
+    "reg_lambda": 9.708440579359294e-06
+  },
+  "fixos_cv": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": 0
+  },
+  "fixos_fit_final": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": 0
+  }
+}

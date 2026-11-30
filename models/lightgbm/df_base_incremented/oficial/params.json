@@ -1,0 +1,41 @@
+{
+  "hiperparametros": {
+    "max_depth": 11,
+    "leaf_ratio": 0.36170842288994215,
+    "n_estimators": 1000,
+    "learning_rate": 0.03341195135603735,
+    "min_child_samples": 6,
+    "subsample": 0.8690507427220486,
+    "colsample_bytree": 0.9971812791787209,
+    "reg_alpha": 5.477686478355415e-07,
+    "reg_lambda": 3.6884829289805396e-06,
+    "min_split_gain": 0.010469340065174016
+  },
+  "parametros_derivados": {
+    "num_leaves": 46
+  },
+  "fixos_cv": {
+    "boosting_type": "gbdt",
+    "objective": "regression",
+    "metric": "l1",
+    "subsample_freq": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "fixos_fit_final": {
+    "boosting_type": "gbdt",
+    "objective": "regression",
+    "metric": "l1",
+    "subsample_freq": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  }
+}
